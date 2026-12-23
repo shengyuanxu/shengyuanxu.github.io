@@ -1,0 +1,194 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self' about:; connect-src https://api.github.com 'self'; base-uri 'none'; form-action 'none'">
+<title>主页管理 · Shengyuan Xu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#1b3245;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}header,.bar,nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#15354d;color:white;padding:16px 3%}header strong{font:22px Georgia}header small{color:#cee1ec}header a{color:white}a{color:#146083}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #ccd6dd;border-radius:6px;padding:8px 12px}button,select{cursor:pointer}button{color:#163950;white-space:nowrap}button:hover,button.on{background:#e5f1f6;border-color:#28769a}button:disabled{opacity:.45;cursor:default}button.primary{background:#086862;border-color:#086862;color:white}header .primary{background:#a5e4d5;color:#103b39}button.danger{color:#9e3636}#state{margin-left:auto;font-size:13px}nav{padding:12px 3%;background:white;border-bottom:1px solid #d9e1e7;gap:5px}nav button{border-color:transparent}main{display:grid;grid-template-columns:minmax(370px,38%) 1fr;gap:18px;padding:18px 2%}section{min-width:0;background:white;border:1px solid #dae2e7;border-radius:10px;overflow:hidden}#edit{padding:20px}.bar{justify-content:space-between}h2{font:600 19px system-ui;margin:0}h3{margin:22px 0 6px}label{display:block;margin-top:15px;font-weight:600}input,textarea{display:block;width:100%;margin-top:5px;font-weight:400}textarea{resize:vertical;min-height:76px}input:focus,textarea:focus{outline:2px solid #26867c}select{max-width:100%}#pick{width:100%;margin:14px 0}p,small{color:#52687b}.actions{margin:10px 0}.preview{position:sticky;top:10px;align-self:start}.preview .bar{padding:12px 16px;border-bottom:1px solid #dde4ea}iframe{width:100%;height:calc(100vh - 245px);min-height:490px;border:0;display:block;margin:auto;background:white}.mobile iframe{max-width:390px}.mobile{background:#e8eef2}dialog{border:none;border-radius:12px;max-width:min(510px,94vw);padding:25px;color:inherit}dialog::backdrop{background:#11293f88}#msg{margin:10px 3%;color:#8a381b}#msg:empty{display:none}#result{white-space:pre-wrap;color:#913620}#draft{background:#fffaeb;padding:10px 3%}#cover{padding:25px}hr{border:0;border-top:1px solid #e1e7eb;margin:20px 0}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:10px}.preview{position:static}#state{margin-left:0}header small{display:none}nav{gap:0}nav button{padding:7px}iframe{height:650px}}
+</style></head><body>
+<header><strong>Shengyuan Xu</strong><small>／ 学术主页管理</small><a href="https://shengyuanxu.github.io/" target="_blank" rel="noopener">查看主页 ↗</a><span id="state" role="status">正在读取主页…</span><button id="save" disabled>保存草稿</button><button id="download" disabled>下载网页</button><button class="primary" id="publish" disabled>发布更新</button></header>
+<div id="msg" role="alert"></div><div id="draft" hidden>此浏览器有一份未发布草稿。 <button id="restore">恢复</button> <button id="discard">删除草稿</button></div>
+<nav id="tabs"></nav><main><section id="edit">正在加载编辑器…</section>
+<section class="preview" id="view"><div class="bar"><h2>实时预览</h2><div id="langs"></div><button id="mobile">手机宽度</button></div><iframe title="主页预览" sandbox="allow-same-origin"></iframe></section></main>
+<dialog id="modal"><h2>发布到 GitHub Pages</h2><p>只更新 shengyuanxu/shengyuanxu.github.io 的 main 分支下的 index.html。照片和已附加的 PDF 将公开，并保留在提交历史中。请确认没有私人资料。</p>
+<p>使用仅限本仓库、Contents 读写权限的 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 细粒度令牌 ↗</a>。建议选短有效期。令牌仅发送给 GitHub API，不写入草稿或网页。请勿发给他人。</p>
+<label>GitHub 令牌<input type="password" id="token" autocomplete="off" spellcheck="false"></label>
+<p id="result" role="status"></p><div class="actions"><button id="send" class="primary">确认公开发布</button><button id="cancel">关闭</button></div><hr>
+<p>也可下载网页，再到 <a href="https://github.com/shengyuanxu/shengyuanxu.github.io/upload/main" target="_blank" rel="noopener">GitHub 上传页 ↗</a> 提交名为 index.html 的文件。请先确认没有其他人更新过主页。</p></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),el=(tag,txt)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
+const api='https://api.github.com/repos/shengyuanxu/shengyuanxu.github.io/contents/index.html',names={ja:'日本語',en:'English',zh:'中文'},groups={profile:'个人资料',research:'研究简介',education:'教育背景',papers:'论文',talks:'会议报告',funding:'研究资助',service:'学术服务',files:'照片与简历'};
+let doc,sha='',base='',tab='profile',lang='zh',idx=0,dirty=false,timer,db,seq=0;
+const q=s=>doc.querySelector(s),edit=$('#edit'),frame=$('iframe'),statusText=v=>$('#state').textContent=v,msg=v=>$('#msg').textContent=v;
+function btn(root,label,fn,cls=''){let b=el('button',label);b.className=cls;b.onclick=fn;root.append(b);return b}
+function parse(html){
+ const d=new DOMParser().parseFromString(html,'text/html');
+ if(!['aside h1','aside img','#education','#talks','#papers','#service','details summary'].every(s=>d.querySelector(s)))throw Error('首页结构已改变，无法安全编辑。');
+ return d
+}
+function html(){return '<!doctype html>\n'+doc.documentElement.outerHTML}
+function dbop(op,value){return new Promise((ok,fail)=>{let tx=db.transaction('data',op==='get'?'readonly':'readwrite'),s=tx.objectStore('data'),r=op==='put'?s.put(value,'draft'):s[op]('draft');tx.oncomplete=()=>ok(r.result);tx.onabort=()=>fail(tx.error)})}
+async function drafts(){
+ try{db=await new Promise((ok,fail)=>{let r=indexedDB.open('xu-homepage',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error)});
+ const v=await dbop('get');if(v){$('#draft').hidden=false;$('#restore').onclick=()=>{if(dirty&&!confirm('用草稿替换当前编辑内容？'))return;doc=parse(v.html);sha=v.sha;dirty=true;idx=0;$('#draft').hidden=true;statusText('已恢复草稿');render()}}
+ $('#discard').onclick=async()=>{if(confirm('从此浏览器删除保存的草稿？')){await dbop('delete');$('#draft').hidden=true}}
+ }catch{msg('浏览器本地存储不可用，请下载网页保存。')}
+}
+function group(id){
+ let n=doc.getElementById(id).nextElementSibling,a=[];
+ while(n&&n.tagName!=='H2'){if(n.matches('article,.row,p'))a.push(n);if(n.matches('details'))a.push(...n.querySelectorAll('article'));n=n.nextElementSibling}
+ return a
+}
+function target(){return ['profile','files'].includes(tab)?q('aside'):group(tab)[idx]||doc.getElementById(tab)}
+function preview(){
+ let d=doc.documentElement.cloneNode(true);d.lang=lang;
+ d.querySelectorAll('script,base,meta[http-equiv]').forEach(n=>n.remove());d.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',n.lang===lang));
+ d.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
+ if(tab==='talks')d.querySelector('details').open=true;
+ let n=target();if(n){let pos=[...doc.querySelectorAll('aside,article,.row,section>p,h2')].indexOf(n);if(pos>=0)d.querySelectorAll('aside,article,.row,section>p,h2')[pos].id='target-preview'}
+ frame.onload=()=>{let node=frame.contentDocument.getElementById('target-preview');if(node&&!['profile','files'].includes(tab))frame.contentWindow.scrollTo(0,Math.max(0,node.getBoundingClientRect().top-80))};
+ frame.srcdoc='<!doctype html>'+d.outerHTML
+}
+function change(){let opt=$("#pick")?.selectedOptions[0];if(opt){let n=target();opt.textContent=(idx+1)+". "+((n.matches("article")?n.querySelector("a"):local(n))?.textContent.trim()||"新条目").slice(0,70)}dirty=true;seq++;statusText('有未保存的修改');clearTimeout(timer);timer=setTimeout(preview,220)}
+function field(label,value,fn,multi=false){
+ let l=el('label',label),input=el(multi?'textarea':'input');input.value=value;if(multi)input.rows=Math.min(8,Math.max(2,Math.ceil(value.length/43)));
+ input.oninput=()=>{try{fn(input.value);input.setCustomValidity('');change()}catch(err){input.setCustomValidity(err.message);input.reportValidity()}};
+ l.append(input);edit.append(l);return input
+}
+function text(n){let c=n.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent.trim()}
+function lines(n,v){n.replaceChildren();v.split('\n').forEach((s,i)=>{if(i)n.append(el('br'));n.append(s)})}
+function tri(root){for(let k in names){let s=el('span');s.lang=k;root.append(s)}return root}
+function local(n){return n.querySelector('span[lang="'+lang+'"]')}
+function url(v){v=v.trim();if(!v)return '';if(/^10\.\d{4,9}\//.test(v))v='https://doi.org/'+v;
+ if(!/^https:\/\//i.test(v)||!URL.canParse(v))throw Error('请输入完整的 https:// 网址或 DOI');return v}
+function link(n,v){v=url(v);if(v)n.setAttribute('href',v);else n.removeAttribute('href')}
+function localized(n,label){
+ let s=local(n),note=s.querySelector('small'),a=s.querySelector('a'),c=s.cloneNode(true);c.querySelector('small')?.remove();
+ field(label,text(c),v=>{if(a){a.textContent=v;return}lines(s,v);if(note)s.append(el('br'),note)},true);
+ if(note)field('补充说明',note.textContent,v=>note.textContent=v,true);
+ if(a)field('项目链接（三语共用）',a.getAttribute('href')||'',v=>{url(v);n.querySelectorAll('a').forEach(x=>link(x,v))})
+}
+function profile(){
+ for(let [sel,l] of [['aside h1','姓名'],['aside>small','副标题'],['aside>p','单位与身份（每行一项）']]){let s=local(q(sel));field(l,text(s),v=>lines(s,v),l.startsWith('单位'))}
+ q('aside').querySelectorAll('p a:not(.cv)').forEach(a=>field(a.textContent+' 三语共用',a.getAttribute('href')||'',v=>link(a,v)))
+}
+function article(n){
+ let a=n.querySelector('a'),meta=n.lastElementChild;
+ field('原题（三语共用）',a.textContent,v=>a.textContent=v,true);
+ field('论文或报告链接 / DOI',a.getAttribute('href')||'',v=>link(a,v));
+ field('译名（可留空）',local(n)?.textContent||'',v=>{if(!local(n))meta.before(tri(el('div')));local(n).textContent=v},true);
+ let parts=text(meta).split('\n').map(s=>s.trim());
+ function write(){meta.replaceChildren();for(let s of parts[0].split(/(Shengyuan Xu|許 晟源|许晟源)/))meta.append(/^(Shengyuan Xu|許 晟源|许晟源)$/.test(s)?el('strong',s):s);meta.append(el('br'),parts[1]||'')}
+ field('作者（三语共用）',parts[0],v=>{parts[0]=v;write()});
+ field(tab==='papers'?'期刊、卷期、页码和日期':'会议和日期',parts.slice(1).join(' '),v=>{parts[1]=v;write()},true)
+}
+function arrange(arr){
+ let heading=doc.getElementById(tab);
+ if(tab==='talks'){
+ let more=q('details');arr.forEach(n=>n.remove());heading.after(...arr.slice(0,3),more);more.append(...arr.slice(3));more.hidden=arr.length<=3;
+ let num=Math.max(0,arr.length-3);more.querySelectorAll('summary span').forEach(s=>s.textContent=s.textContent.replace(/\d+/,num))
+ }else heading.after(...arr);
+ change();render()
+}
+function add(arr){
+ let n;
+ if(tab==='research')n=tri(el('p'));
+ else if(['papers','talks'].includes(tab)){n=el('article');n.append(el('a'),tri(el('div')),el('div'))}
+ else{n=el('div');n.className='row';let box=tri(el('div'));n.append(el('small'),box);
+ for(let s of box.children){if(tab==='funding')s.append(el('a'));if(tab==='education'||tab==='funding')s.append(el('br'),el('small'))}}
+ idx=0;arr.unshift(n);arrange(arr)
+}
+function list(){
+ let arr=group(tab),s=el('select');s.id='pick';s.setAttribute('aria-label','选择条目');idx=Math.min(idx,Math.max(0,arr.length-1));
+ arr.forEach((n,i)=>{let title=n.matches('article')?n.querySelector('a').textContent:local(n)?.textContent||n.textContent;
+ s.add(new Option((i+1)+'. '+(title.trim()||'新条目').slice(0,70),i))});
+ s.value=idx;s.onchange=()=>{if(!valid()){s.value=idx;return}idx=+s.value;render()};edit.append(s);
+ let bar=el('div');bar.className='actions';edit.append(bar);btn(bar,'＋ 新增',()=>valid()&&add(arr),'primary');
+ let n=arr[idx];if(!n)return;
+ for(let [l,d] of [['上移',-1],['下移',1]])btn(bar,l,()=>{if(!valid())return;arr.splice(idx,1);idx+=d;arr.splice(idx,0,n);arrange(arr)}).disabled=!arr[idx+d];
+ btn(bar,'删除',()=>{if(confirm('删除这一条的全部语言版本？发布后才会对外生效。')){arr.splice(idx,1);n.remove();arrange(arr)}},'danger');
+ if(n.matches('article'))article(n);
+ else{if(n.matches('.row'))field('日期（三语共用）',n.firstElementChild.textContent,v=>n.firstElementChild.textContent=v);
+ localized(n,groups[tab]+' · '+names[lang])}
+}
+function files(){
+ edit.append(el('p','请只上传适合公开的文件。文件会嵌入网页，下载网页时一并保存。'));
+ function picker(label,accept,max,fn){
+ let l=el('label',label),input=el('input');input.type='file';input.accept=accept;l.append(input);edit.append(l);
+ input.onchange=async()=>{let f=input.files[0];if(!f)return;
+ try{if(f.size>max*1024*1024||!accept.split(',').includes(f.type))throw Error('请选择指定格式，文件上限为 '+max+' MB');
+ let data=await new Promise((ok,fail)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>fail(r.error);r.readAsDataURL(f)});
+ if(f.type==='application/pdf'){if(!data.includes('base64,JVBERi0'))throw Error('PDF 文件无效')}
+ else{let img=new Image();img.src=data;await img.decode()}
+ fn(data);change();render();msg('文件已加入当前编辑版本，尚未发布。')
+ }catch(e){msg(e.message)}}
+ }
+ picker('更换照片 · JPG / PNG / WebP，建议 3:4，最大 1 MB','image/jpeg,image/png,image/webp',1,data=>{q('aside img').src=data;q('aside img').style.objectFit='cover'});
+ for(let k in names){let old=q('aside .cv[lang="'+k+'"]');
+ picker(names[k]+' 简历 · PDF，最大 3 MB'+(old?'（已有）':''),'application/pdf',3,data=>{
+ let s=old||el('span');s.lang=k;s.className='cv';let a=el('a',{ja:'履歴書 PDF',en:'Download CV',zh:'下载简历 PDF'}[k]);a.href=data;a.download='Shengyuan-Xu-CV-'+k+'.pdf';s.replaceChildren(a,el('br'));if(!old)q('aside button').before(s)});
+ if(old)btn(edit,'移除 '+names[k]+' PDF',()=>{old.remove();change();render()},'danger')
+ }
+}
+function render(){
+ clearTimeout(timer);edit.replaceChildren();$('#tabs').replaceChildren();$('#langs').replaceChildren();
+ for(let k in groups)btn($('#tabs'),groups[k],()=>{if(!valid())return;tab=k;idx=0;render()},k===tab?'on':'');
+ for(let k in names)btn($('#langs'),names[k],()=>{if(!valid())return;lang=k;render()},k===lang?'on':'');
+ edit.append(el('h2',groups[tab]+' · '+names[lang]));
+ let bar=el('div');bar.className='actions';edit.append(bar);
+ for(let k in names)btn(bar,names[k],()=>{if(!valid())return;lang=k;render()},k===lang?'on':'');
+ if(tab==='profile')profile();else if(tab==='files')files();else list();
+ edit.append(el('hr'),el('small','草稿只保存在本机当前浏览器。切换语言时会保留修改。新增条目请填写各语言版本，原题和日期只需填写一次。'));preview()
+}
+function valid(){return [...edit.querySelectorAll('input,textarea')].every(n=>n.reportValidity())}
+function ready(){
+ if(!valid())return false;
+ for(let id of ['papers','talks','education','service','funding','research']){
+ let i=group(id).findIndex(n=>n.matches('article')?!n.querySelector('a').textContent.trim():[...n.querySelectorAll('span[lang]')].some(s=>!s.textContent.trim()));
+ if(i>=0){tab=id;idx=i;render();msg(groups[id]+'第 '+(i+1)+' 条缺少原题或某个语言的内容，请补全。');return false}}
+ msg('');return true
+}
+$('#mobile').onclick=()=>{$('#mobile').textContent=$('#view').classList.toggle('mobile')?'完整宽度':'手机宽度'};
+$('#save').onclick=async()=>{if(!valid())return;if(!$("#draft").hidden&&!confirm("覆盖此浏览器中先前保存的草稿？"))return;let revision=seq;try{if(!db)throw Error();await dbop('put',{html:html(),sha});if(seq===revision){dirty=false;statusText('草稿已保存 · 未发布');$('#draft').hidden=true}}catch{msg('本地保存失败，请下载网页备份。')}};
+$('#download').onclick=()=>{if(!ready())return;let a=el('a');a.download='index.html';a.href=URL.createObjectURL(new Blob([html()],{type:'text/html;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+$('#publish').onclick=()=>{if(!ready())return;$('#result').textContent=sha?'':'未能获取准确的仓库版本，请下载备份并刷新页面后重试。';$('#send').disabled=!sha;$('#modal').showModal()};
+$('#cancel').onclick=()=>$('#modal').close();$('#modal').onclose=()=>$('#token').value='';
+function encode(s){let a=new TextEncoder().encode(s),b='';for(let i=0;i<a.length;i+=24576)b+=btoa(String.fromCharCode(...a.subarray(i,i+24576)));return b}
+async function readRepo(){
+ const r=await fetch(api+'?ref=main',{cache:'no-store',credentials:'omit'});if(!r.ok)throw Error('GitHub '+r.status);
+ const data=await r.json();
+ if(data.content&&data.encoding==='base64')return {sha:data.sha,html:new TextDecoder().decode(Uint8Array.from(atob(data.content),c=>c.charCodeAt(0)))};
+ const raw=await fetch(api+'?ref=main',{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'},credentials:'omit'});
+ if(!raw.ok)throw Error('无法加载大文件');let bytes=await raw.arrayBuffer(),head=new TextEncoder().encode('blob '+bytes.byteLength+'\0'),buf=new Uint8Array(head.length+bytes.byteLength);buf.set(head);buf.set(new Uint8Array(bytes),head.length);
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',buf)),x=>x.toString(16).padStart(2,'0')).join('');
+ if(digest!==data.sha)throw Error('远端版本已变化');return {sha:data.sha,html:new TextDecoder().decode(bytes)}
+}
+$('#send').onclick=async()=>{
+ const info=$('#result'),token=$('#token').value.trim();$('#token').value='';
+ if(!token.startsWith('github_pat_')){info.textContent='请使用仅限本仓库的 GitHub 细粒度令牌。';return}
+ if(!sha||!ready())return;
+ $('#send').disabled=true;$('#cancel').disabled=true;$('#modal').oncancel=e=>e.preventDefault();info.textContent='正在检查版本并提交…';
+ try{
+ const content=html();
+ const res=await fetch(api,{method:'PUT',redirect:'error',credentials:'omit',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({branch:'main',message:'Update academic homepage',sha,content:encode(content)})});
+ if(!res.ok)throw Error(({401:'令牌无效或已过期。',403:'请检查令牌的仓库范围、Contents 写入权限或 API 限额。',404:'未获得仓库访问权限。',409:'线上已有其他修改。请先下载备份，再刷新并合并修改。',422:'GitHub 拒绝本次更新，请核对版本和文件大小。'})[res.status]||'发布失败，GitHub '+res.status);
+ let data=await res.json();sha=data.content.sha;dirty=false;statusText('已提交 · 等待部署');$('#modal').close();msg('已提交到 GitHub。请稍候刷新公开主页确认部署。');
+ if(db){try{let saved=await dbop('get');if(saved?.html===content)await dbop('delete')}catch{}}
+ }catch(e){info.textContent=e.message+' 草稿仍可编辑，请先核查仓库再重试。'}
+ finally{$('#send').disabled=false;$('#cancel').disabled=false;$('#modal').oncancel=null}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+async function start(){
+ try{
+ let remote;
+ try{remote=await readRepo()}catch{let r=await fetch('./index.html',{cache:'no-store'});if(!r.ok)throw Error('无法加载主页');remote={html:await r.text(),sha:''};msg('暂时无法读取 GitHub 版本，已加载线上主页。可以编辑、下载，直接发布需刷新重试。')}
+ doc=parse(remote.html);sha=remote.sha;render();statusText(sha?'已读取主分支':'仅本地编辑');
+ for(let id of ['save','download','publish'])$('#'+id).disabled=false;
+ await drafts()
+ }catch(e){edit.textContent='未能载入主页。请检查网络并刷新。';statusText('加载失败');msg(e.message)}
+}
+start()
+</script></body></html>
