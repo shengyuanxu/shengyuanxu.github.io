@@ -20,7 +20,7 @@
 <script>
 'use strict';
 const $=s=>document.querySelector(s),el=(tag,txt)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
-const api='https://api.github.com/repos/shengyuanxu/shengyuanxu.github.io/contents/index.html',names={ja:'日本語',en:'English',zh:'中文'},groups={profile:'个人资料',research:'研究简介',education:'教育背景',papers:'论文',talks:'会议报告',funding:'研究资助',service:'学术服务',files:'照片与简历'};
+const api='https://api.github.com/repos/shengyuanxu/shengyuanxu.github.io/contents/index.html',names={ja:'日本語',en:'English',zh:'中文'},groups={profile:'个人资料',research:'研究简介',keywords:'研究关键词',education:'教育背景',papers:'论文',talks:'会议报告',funding:'研究资助',service:'学术服务',files:'照片与简历'};
 let doc,sha='',base='',tab='profile',lang='zh',idx=0,dirty=false,timer,db,seq=0;
 const q=s=>doc.querySelector(s),edit=$('#edit'),frame=$('iframe'),statusText=v=>$('#state').textContent=v,msg=v=>$('#msg').textContent=v;
 function btn(root,label,fn,cls=''){let b=el('button',label);b.className=cls;b.onclick=fn;root.append(b);return b}
@@ -49,13 +49,13 @@ function group(id){
  while(n&&n.tagName!=='H2'){if(n.matches('article,.row,p'))a.push(n);if(n.matches('details'))a.push(...n.querySelectorAll('article'));n=n.nextElementSibling}
  return a
 }
-function target(){return ['profile','files'].includes(tab)?q('aside'):group(tab)[idx]||doc.getElementById(tab)}
+function target(){if(tab==='keywords')return q('#keywords')||q('#research');return ['profile','files'].includes(tab)?q('aside'):group(tab)[idx]||doc.getElementById(tab)}
 function preview(){
  let d=doc.documentElement.cloneNode(true);d.lang=lang;
  d.querySelectorAll('script,base,meta[http-equiv]').forEach(n=>n.remove());d.querySelectorAll('[data-lang]').forEach(n=>n.lang===lang?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
  d.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
  if(tab==='talks')d.querySelector('details').open=true;
- let n=target();if(n){let pos=[...doc.querySelectorAll('aside,article,.row,section>p,h2')].indexOf(n);if(pos>=0)d.querySelectorAll('aside,article,.row,section>p,h2')[pos].id='target-preview'}
+ let n=target();if(n){let pos=[...doc.querySelectorAll('aside,article,.row,section>p,h2,#keywords')].indexOf(n);if(pos>=0)d.querySelectorAll('aside,article,.row,section>p,h2,#keywords')[pos].id='target-preview'}
  frame.onload=()=>{let node=frame.contentDocument.getElementById('target-preview');if(node&&!['profile','files'].includes(tab))frame.contentWindow.scrollTo(0,Math.max(0,node.getBoundingClientRect().top-80))};
  frame.srcdoc='<!doctype html>'+d.outerHTML
 }
@@ -149,6 +149,17 @@ function files(){
  if(old)btn(edit,'移除 '+names[k]+' PDF',()=>{old.remove();change();render()},'danger')
  }
 }
+function keywordFields(){
+ const root=q('#keywords');
+ if(!root){edit.append(el('p','当前草稿未包含关键词，请先备份后重新加载最新版主页。'));return}
+ const block=root.querySelector(':scope > span[lang="'+lang+'"]');
+ const input=field('每行一个关键词，按行序展示',[...block.children].map(x=>x.textContent).join('\n'),v=>{
+  const words=[...new Set(v.split(/\r?\n/).map(w=>w.trim()).filter(Boolean))];
+  if(!words.length)throw Error('请至少保留一个关键词');
+  block.replaceChildren();words.forEach((w,i)=>{if(i)block.append(' ');block.append(el('span',w))})
+ },true);
+ input.rows=13;
+}
 function render(){
  clearTimeout(timer);edit.replaceChildren();$('#tabs').replaceChildren();$('#langs').replaceChildren();
  for(let k in groups)btn($('#tabs'),groups[k],()=>{if(!valid())return;tab=k;idx=0;render()},k===tab?'on':'');
@@ -156,7 +167,7 @@ function render(){
  edit.append(el('h2',groups[tab]+' · '+names[lang]));
  let bar=el('div');bar.className='actions';edit.append(bar);
  for(let k in names)btn(bar,names[k],()=>{if(!valid())return;lang=k;render()},k===lang?'on':'');
- if(tab==='profile')profile();else if(tab==='files')files();else list();
+ if(tab==='keywords')keywordFields();else if(tab==='profile')profile();else if(tab==='files')files();else list();
  edit.append(el('hr'),el('small','草稿只保存在本机当前浏览器。切换语言时会保留修改。新增条目请填写各语言版本，原题和日期只需填写一次。'));preview()
 }
 function valid(){return [...edit.querySelectorAll('input,textarea')].every(n=>n.reportValidity())}
