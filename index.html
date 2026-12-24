@@ -40,6 +40,15 @@ article div,small{color:#52606c;font-size:15px}article a{display:block;font-size
 summary{margin:12px 0 19px;font-size:16px}footer{border-top:1px solid #aebec9;border-bottom:0}
 @media(max-width:850px){main{display:block;margin-top:24px}aside{display:flow-root;margin-bottom:30px}img{float:right;width:min(28%,140px);height:auto}header{flex-direction:column-reverse;align-items:start}nav{gap:6px 16px}.row{display:block}.row small{display:block}h1{margin-top:0;font-size:27px}}
 @media print{header,footer,button,summary{display:none}main{display:block;margin:0}aside{display:flow-root}img{float:right;width:85px;height:auto}body,article a,article div,small{font-size:10pt}h2{break-after:avoid;font-size:15pt}article{margin-bottom:9px}}
+@font-face{font-family:AcademicLatin;src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("Times");unicode-range:U+0030-0039,U+0041-005A,U+0061-007A,U+00C0-024F}
+:root{--en:"Times New Roman",Times,"Liberation Serif",serif;--ja:AcademicLatin,"MS Mincho","ＭＳ 明朝","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--zh:AcademicLatin,SimSun,"宋体","Songti SC",STSong,"Noto Serif CJK SC",serif}
+html:lang(zh),[lang="zh"]{font-family:var(--zh)}
+html:lang(ja),[lang="ja"]{font-family:var(--ja)}
+html:lang(en),[lang="en"],footer,.row>small,aside a{font-family:var(--en)}
+article{font-family:"Times New Roman",Times,"Liberation Serif","MS Mincho","ＭＳ 明朝","Hiragino Mincho ProN","Yu Mincho",serif}
+body,header,footer,aside,h1,h2,.row small{font-family:inherit}
+footer,.row>small,aside a{font-family:var(--en)}
+html:lang(en) aside>small:not(.reading)>span[lang="en"]{font-family:var(--ja)}
 </style></head><body id="top"><header><nav><a href="#research">
 <span lang="ja">研究</span>
 <span lang="en">Research</span>
