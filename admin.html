@@ -152,13 +152,20 @@ function files(){
 function keywordFields(){
  const root=q('#keywords');
  if(!root){edit.append(el('p','当前草稿未包含关键词，请先备份后重新加载最新版主页。'));return}
- const block=root.querySelector(':scope > span[lang="'+lang+'"]');
+ const topics=[...root.querySelectorAll('.topic')];
+ for(const [i,topic] of (topics.length?topics:[root]).entries()){
+ const block=topics.length?local(topic.querySelector('dd')):root.querySelector(':scope > span[lang]');
+ if(!topics.length){edit.append(el('p','此版本未分组，请先备份草稿再刷新。'));return}
+ const title=local(topic.querySelector('dt'));
+ edit.append(el('h3','研究方向 '+(i+1)));
+ field('方向名称',title.textContent,v=>{if(!v.trim())throw Error('请填写方向名称');title.textContent=v.trim()});
  const input=field('每行一个关键词，按行序展示',[...block.children].map(x=>x.textContent).join('\n'),v=>{
   const words=[...new Set(v.split(/\r?\n/).map(w=>w.trim()).filter(Boolean))];
   if(!words.length)throw Error('请至少保留一个关键词');
   block.replaceChildren();words.forEach((w,i)=>{if(i)block.append(' ');block.append(el('span',w))})
  },true);
- input.rows=13;
+ input.rows=Math.max(2,block.children.length);
+ }
 }
 function render(){
  clearTimeout(timer);edit.replaceChildren();$('#tabs').replaceChildren();$('#langs').replaceChildren();
