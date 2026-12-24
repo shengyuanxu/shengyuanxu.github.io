@@ -66,9 +66,18 @@ function url(v){v=v.trim();if(!v)return '';if(/^10\.\d{4,9}\//.test(v))v='https:
  if(!/^https:\/\//i.test(v)||!URL.canParse(v))throw Error('请输入完整的 https:// 网址或 DOI');return v}
 function link(n,v){v=url(v);if(v)n.setAttribute('href',v);else n.removeAttribute('href')}
 function localized(n,label){
- let s=local(n),note=s.querySelector('small'),a=s.querySelector('a'),c=s.cloneNode(true);c.querySelector('small')?.remove();
+ let s=local(n),note=s.querySelector('small'),a=s.querySelector(':scope > a'),c=s.cloneNode(true);c.querySelector('small')?.remove();
  field(label,text(c),v=>{if(a){a.textContent=v;return}lines(s,v);if(note)s.append(el('br'),note)},true);
- if(note)field('补充说明',note.textContent,v=>note.textContent=v,true);
+ if(note){
+  field('补充说明',note.textContent,v=>{(note.querySelector('a')||note).textContent=v},true);
+  if(tab==='education')field('研究室链接（三语共用）',note.querySelector('a')?.getAttribute('href')||'',v=>{
+   let href=url(v);
+   n.querySelectorAll('span[lang] small').forEach(item=>{
+    if(!href){item.textContent=item.textContent;return}
+    let lab=el('a',item.textContent);lab.href=href;item.replaceChildren(lab)
+   })
+  })
+ }
  if(a)field('项目链接（三语共用）',a.getAttribute('href')||'',v=>{url(v);n.querySelectorAll('a').forEach(x=>link(x,v))})
 }
 function profile(){
