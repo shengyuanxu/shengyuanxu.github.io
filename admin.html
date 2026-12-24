@@ -88,6 +88,7 @@ function localized(n,label){
  if(a)field('项目链接（三语共用）',a.getAttribute('href')||'',v=>{url(v);n.querySelectorAll('a').forEach(x=>link(x,v))})
 }
 function profile(){
+ q('aside').querySelectorAll('.summary p').forEach((p,i)=>{let s=local(p);field('照片下方简介 · 第 '+(i+1)+' 段',text(s),v=>lines(s,v),true)})
  for(let [sel,l] of [['aside h1','姓名'],['aside>small:not(.reading)','副标题'],['aside>p','单位与身份（每行一项）']]){let s=local(q(sel));field(l,text(s),v=>lines(s,v),l.startsWith('单位'))}
  q('aside').querySelectorAll('p a:not(.cv)').forEach(a=>field(a.textContent+' 三语共用',a.getAttribute('href')||'',v=>link(a,v)))
 }
@@ -128,6 +129,11 @@ function list(){
  btn(bar,'删除',()=>{if(confirm('删除这一条的全部语言版本？发布后才会对外生效。')){arr.splice(idx,1);n.remove();arrange(arr)}},'danger');
  if(n.matches('article'))article(n);
  else{if(n.matches('.row'))field('日期（三语共用）',n.firstElementChild.textContent,v=>n.firstElementChild.textContent=v);
+ if(tab==='research' && local(n).querySelector('strong')){
+ let h=local(n).querySelector('strong'),body=h.nextElementSibling;
+ field('研究方向标题',h.textContent,v=>h.textContent=v);
+ field('研究内容',text(body),v=>lines(body,v),true);return
+ }
  localized(n,groups[tab]+' · '+names[lang])}
 }
 function files(){
