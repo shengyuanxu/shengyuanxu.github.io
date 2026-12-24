@@ -29,11 +29,18 @@ function parse(html){
  if(!['aside h1','aside img','#education','#talks','#papers','#service','details summary'].every(s=>d.querySelector(s)))throw Error('首页结构已改变，无法安全编辑。');
  return d
 }
-function html(){return '<!doctype html>\n'+doc.documentElement.outerHTML}
+function html(){
+ for(let article of group('papers')){
+  let anchor=article.querySelector('a');
+  article.setAttribute('itemscope','');article.setAttribute('itemtype','https://schema.org/ScholarlyArticle');
+  anchor.setAttribute('itemprop','url');
+  if(!anchor.querySelector('[itemprop=name]')){let title=el('span',anchor.textContent);title.setAttribute('itemprop','name');anchor.replaceChildren(title)}
+ }
+ return '<!doctype html>\n'+doc.documentElement.outerHTML}
 function dbop(op,value){return new Promise((ok,fail)=>{let tx=db.transaction('data',op==='get'?'readonly':'readwrite'),s=tx.objectStore('data'),r=op==='put'?s.put(value,'draft'):s[op]('draft');tx.oncomplete=()=>ok(r.result);tx.onabort=()=>fail(tx.error)})}
 async function drafts(){
  try{db=await new Promise((ok,fail)=>{let r=indexedDB.open('xu-homepage',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error)});
- const v=await dbop('get');if(v){$('#draft').hidden=false;$('#restore').onclick=()=>{if(dirty&&!confirm('用草稿替换当前编辑内容？'))return;doc=parse(v.html);sha=v.sha;dirty=true;idx=0;$('#draft').hidden=true;statusText('已恢复草稿');render()}}
+ const v=await dbop('get');if(v){$('#draft').hidden=false;$('#restore').onclick=()=>{if(dirty&&!confirm('用草稿替换当前编辑内容？'))return;doc=parse(v.html);if(!q('aside .reading')){let r=el('small','キョ セイゲン');r.className='reading';q('aside h1').after(r)}sha=v.sha;dirty=true;idx=0;$('#draft').hidden=true;statusText('已恢复草稿');render()}}
  $('#discard').onclick=async()=>{if(confirm('从此浏览器删除保存的草稿？')){await dbop('delete');$('#draft').hidden=true}}
  }catch{msg('浏览器本地存储不可用，请下载网页保存。')}
 }
@@ -45,7 +52,7 @@ function group(id){
 function target(){return ['profile','files'].includes(tab)?q('aside'):group(tab)[idx]||doc.getElementById(tab)}
 function preview(){
  let d=doc.documentElement.cloneNode(true);d.lang=lang;
- d.querySelectorAll('script,base,meta[http-equiv]').forEach(n=>n.remove());d.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',n.lang===lang));
+ d.querySelectorAll('script,base,meta[http-equiv]').forEach(n=>n.remove());d.querySelectorAll('[data-lang]').forEach(n=>n.lang===lang?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
  d.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
  if(tab==='talks')d.querySelector('details').open=true;
  let n=target();if(n){let pos=[...doc.querySelectorAll('aside,article,.row,section>p,h2')].indexOf(n);if(pos>=0)d.querySelectorAll('aside,article,.row,section>p,h2')[pos].id='target-preview'}
@@ -81,7 +88,7 @@ function localized(n,label){
  if(a)field('项目链接（三语共用）',a.getAttribute('href')||'',v=>{url(v);n.querySelectorAll('a').forEach(x=>link(x,v))})
 }
 function profile(){
- for(let [sel,l] of [['aside h1','姓名'],['aside>small','副标题'],['aside>p','单位与身份（每行一项）']]){let s=local(q(sel));field(l,text(s),v=>lines(s,v),l.startsWith('单位'))}
+ for(let [sel,l] of [['aside h1','姓名'],['aside>small:not(.reading)','副标题'],['aside>p','单位与身份（每行一项）']]){let s=local(q(sel));field(l,text(s),v=>lines(s,v),l.startsWith('单位'))}
  q('aside').querySelectorAll('p a:not(.cv)').forEach(a=>field(a.textContent+' 三语共用',a.getAttribute('href')||'',v=>link(a,v)))
 }
 function article(n){
