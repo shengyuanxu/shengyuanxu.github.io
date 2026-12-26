@@ -56,7 +56,7 @@ function preview(){
  d.querySelectorAll('script,base,meta[http-equiv]').forEach(n=>n.remove());d.querySelectorAll('[data-lang]').forEach(n=>n.lang===lang?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
  d.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
  if(tab==='talks')d.querySelector('details').open=true;
- let n=target();if(n){let pos=[...doc.querySelectorAll('aside,article,.row,section>p,h2,#seminars,#keywords')].indexOf(n);if(pos>=0)d.querySelectorAll('aside,article,.row,section>p,h2,#seminars,#keywords')[pos].setAttribute('data-preview-target','')}
+ let n=titleTargets.get(document.activeElement)||target();if(n){let pos=[...doc.querySelectorAll('aside,article,.row,section>p,h2,h3,nav a,#keywords')].indexOf(n);if(pos>=0)d.querySelectorAll('aside,article,.row,section>p,h2,h3,nav a,#keywords')[pos].setAttribute('data-preview-target','')}
  frame.onload=()=>{let node=frame.contentDocument.querySelector('[data-preview-target]');if(node&&!['profile','files'].includes(tab))frame.contentWindow.scrollTo(0,Math.max(0,node.getBoundingClientRect().top-80))};
  frame.srcdoc='<!doctype html>'+d.outerHTML
 }
@@ -260,6 +260,24 @@ function keywordFields(){
  input.rows=Math.max(2,block.children.length);
  }
 }
+const titleTargets=new WeakMap();
+function titleFields(){
+ const heading=tab==='keywords'?q('#keywords h3'):q('h2#'+tab+',h3#'+tab);
+ if(!heading)return;
+ function titleField(node,label){
+  const s=node&&local(node);if(!s)return;
+  const input=rich(label+' · '+names[lang],s,(fragment,value)=>{
+   if(!value.trim())throw Error('请填写标题');
+   s.replaceChildren(fragment)
+  },false);
+  titleTargets.set(input,node);
+  input.addEventListener('focus',()=>{clearTimeout(timer);timer=setTimeout(preview,100)})
+ }
+ titleField(heading,heading.matches('h3')?'小标题':'栏目标题');
+ if(tab==='service')titleField(q('#service + h3.service-sub:not([id])'),'学会小标题');
+ titleField(q('nav a[href="#'+tab+'"]'),'顶部导航文字（独立设置）');
+ edit.append(el('hr'))
+}
 function render(){
  clearTimeout(timer);edit.replaceChildren();$('#tabs').replaceChildren();$('#langs').replaceChildren();
  for(let k in groups)btn($('#tabs'),groups[k],()=>{if(!valid())return;tab=k;idx=0;render()},k===tab?'on':'');
@@ -268,6 +286,7 @@ function render(){
  let bar=el('div');bar.className='actions';edit.append(bar);
  for(let k in names)btn(bar,names[k],()=>{if(!valid())return;lang=k;render()},k===lang?'on':'');
  if(tab!=='files'){let tip=el('p','选中文字后使用下方工具栏，未选中时应用到整栏。效果见网页预览。清除格式可恢复默认样式。');tip.className='tip';edit.append(tip)}
+ titleFields();
  if(tab==='keywords')keywordFields();else if(tab==='profile')profile();else if(tab==='files')files();else list();
  edit.append(el('hr'),el('small','草稿只保存在本机当前浏览器。切换语言时会保留修改。新增条目请填写各语言版本，学会、研讨会和社会贡献的日期需分语言填写。其他日期及原题三语共用。'));preview()
 }
