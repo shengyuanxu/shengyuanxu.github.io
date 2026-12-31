@@ -68,6 +68,15 @@ section>p strong{display:block;line-height:1.45;margin-bottom:.3em;break-after:a
 .course-role{display:inline-block;margin:5px 0 8px;padding:3px 10px;border-radius:16px;background:#edf3f1;color:#176a68;font:12px/1.5 Arial,sans-serif}
 .course-description{line-height:1.7}
 @media(max-width:650px){.course-heading{display:block}.course-date{margin-top:4px}.teaching-course{padding:15px}}
+.practice-card{margin:18px 0 23px;padding:18px 20px;border:1px solid #dfe5e5;border-left:3px solid #a5764e;background:#fff}
+.practice-card h3{margin:0 0 8px;font:600 20px/1.4 Georgia,"Times New Roman",SimSun,"MS Mincho",serif}
+.practice-card p{margin:7px 0;line-height:1.7}
+.practice-date{color:#785033;font:13px/1.6 Arial,sans-serif}
+.practice-place{font-weight:600}
+.practice-role{color:#506978;font-size:13px}
+.practice-publication{margin-top:10px!important;padding-top:9px;border-top:1px solid #e5e9e7;font-size:13px}
+.practice-publication a{color:#12647a}
+@media(max-width:650px){.practice-card{padding:15px}.practice-card h3{font-size:18px}}
 </style></head><body id="top"><header><nav><a href="#research">
 <span lang="ja">研究</span>
 <span lang="en">Research</span>
@@ -81,16 +90,14 @@ section>p strong{display:block;line-height:1.45;margin-bottom:.3em;break-after:a
 <span lang="ja">学会発表</span>
 <span lang="en">Presentations</span>
 <span lang="zh">会议报告</span></a><a href="#teaching">
-<span lang="ja">教育・授業経験</span>
+<span lang="ja">授業経験</span>
 <span lang="en">Teaching Experience</span>
 <span lang="zh">教学经历</span></a><a href="#funding">
 <span lang="ja">研究助成</span>
 <span lang="en">Funding</span>
 <span lang="zh">研究资助</span></a><a href="#service"><span lang="ja">学術活動</span>
 <span lang="en">Academic service</span>
-<span lang="zh">学术服务</span></a><a href="#community"><span lang="ja">社会貢献</span>
-<span lang="en">Community service</span>
-<span lang="zh">社会贡献</span></a></nav><div class="langs"><a data-lang="ja" lang="ja" hreflang="ja" href="./ja.html">日本語</a><a data-lang="en" lang="en" hreflang="en" href="./en.html">English</a><a data-lang="zh" lang="zh" hreflang="zh" href="./zh.html">中文</a></div></header><main>
+<span lang="zh">学术服务</span></a><a href="#fieldwork"><span lang="ja">フィールドワーク</span><span lang="en">Fieldwork</span><span lang="zh">田野与实践</span></a><a href="#community"><span lang="ja">地域・社会活動</span><span lang="en">Community Engagement &amp; Knowledge Sharing</span><span lang="zh">社区参与与知识传播</span></a></nav><div class="langs"><a data-lang="ja" lang="ja" hreflang="ja" href="./ja.html">日本語</a><a data-lang="en" lang="en" hreflang="en" href="./en.html">English</a><a data-lang="zh" lang="zh" hreflang="zh" href="./zh.html">中文</a></div></header><main>
 <aside><img alt="Shengyuan Xu" height="200" src="data:image/jpeg;base64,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" width="150"><h1>
 <span lang="ja">許 晟源</span>
 <span lang="en">Shengyuan Xu</span>
@@ -206,28 +213,9 @@ section>p strong{display:block;line-height:1.45;margin-bottom:.3em;break-after:a
 <article><a href="https://researchmap.jp/xushengyuan/presentations/55619181">グローバルヘルスリテラシー研究のダイナミックな動向</a><div>斉 少傑, 花 逢瑞, <strong>許 晟源</strong>, 劉 峰 <br> 日本社会福祉学会第69回秋季大会 2021年9月12日</div></article>
 <article><a href="https://researchmap.jp/xushengyuan/presentations/55619247">改革開放40周年における農村留守児童に関する政策と法規に関する研究</a><div>花 逢瑞, <strong>許 晟源</strong> <br> 中国社会学会社会福祉研究委員会第10回年次大会 2018年10月13日</div></article></details>
 <h2 id="teaching">
-<span lang="ja">教育・授業経験</span>
+<span lang="ja">授業経験</span>
 <span lang="en">Teaching Experience</span>
 <span lang="zh">教学经历</span></h2>
-<article class="teaching-course">
-<div class="course-heading"><h3 class="course-title"><span lang="ja">市民社会論</span>
-<span lang="en">Civil Society</span>
-<span lang="zh">市民社会论</span></h3><div class="course-date"><span lang="ja">2026年10月8日</span>
-<span lang="en">October 8, 2026</span>
-<span lang="zh">2026年10月8日</span></div></div>
-<p class="course-institution"><span lang="ja">東北大学大学院情報科学研究科</span>
-<span lang="en">Tohoku University, Graduate School of Information Sciences</span>
-<span lang="zh">东北大学大学院信息科学研究科</span></p>
-<p class="course-level"><span lang="ja">大学院・日本語</span>
-<span lang="en">Graduate · Japanese</span>
-<span lang="zh">研究生课程 · 日语授课</span></p>
-<p class="course-role"><span lang="ja">授業担当講師（1コマ）</span>
-<span lang="en">Invited Lecturer (One Session)</span>
-<span lang="zh">受邀授课讲师（一次课程）</span></p>
-<p class="course-description"><span lang="ja">市民社会の役割・意義・限界を理論的・実証的に検討する大学院科目。2026年度は寄付を中心テーマとし、寄付行動を説明する「動機の語彙」と、解釈主義的アプローチの可能性と限界を扱う。2026年10月8日の第2回授業を1コマ担当し、授業設計にも参画した。国内外の寄付研究、主要な研究課題とその社会的背景、先行研究の検討、研究課題の設定、データの選択、質的・量的分析方法を扱う講義資料を独自に作成して講義した。経験的証拠と研究者の解釈を区別し、研究課題に対するデータと方法の適切性を批判的に評価する点を重視した。</span>
-<span lang="en">This graduate course examines the roles, significance, and limitations of civil society through theoretical and empirical research. In 2026, the course focused on charitable giving, with particular attention to the vocabularies of motive used to explain giving behavior and the possibilities and limitations of interpretive approaches. The invited lecturer delivered the second class session on October 8, 2026, contributed to course planning, and independently developed the lecture materials. The session covered key developments in Japanese and international research on charitable giving, major research questions and their social contexts, literature review methods, research question development, data selection, and qualitative and quantitative analysis. Particular emphasis was placed on distinguishing empirical evidence from researchers’ interpretations and critically evaluating the suitability of data and methods for specific research questions.</span>
-<span lang="zh">本课程通过理论与实证研究探讨市民社会的作用、意义与局限。2026年度课程以捐赠为主题，重点讨论用于解释捐赠行为的“动机词汇”以及解释主义研究方法的可能性与局限。本人于2026年10月8日承担第二次课的一次授课，并参与课程设计，独立制作讲义。课程介绍了日本及国际捐赠研究的发展、主要研究问题及其社会背景，并讲解文献回顾、研究问题设定、数据选择以及质性和量化分析方法。授课特别强调区分经验证据与研究者解释，并批判性评估数据和方法是否适用于具体研究问题。</span></p>
-</article>
 <article class="teaching-course">
 <div class="course-heading"><h3 class="course-title"><span lang="ja">経営組織論演習</span>
 <span lang="en">Seminar in Organizational Management</span>
@@ -237,15 +225,15 @@ section>p strong{display:block;line-height:1.45;margin-bottom:.3em;break-after:a
 <p class="course-institution"><span lang="ja">東北大学大学院経済学研究科</span>
 <span lang="en">Tohoku University, Graduate School of Economics and Management</span>
 <span lang="zh">东北大学大学院经济学研究科</span></p>
-<p class="course-level"><span lang="ja">大学院修士課程・日本語</span>
+<p class="course-level"><span lang="ja">修士課程・日本語</span>
 <span lang="en">Graduate (Master’s) · Japanese</span>
 <span lang="zh">硕士研究生课程 · 日语授课</span></p>
 <p class="course-role"><span lang="ja">代講担当（1コマ）</span>
 <span lang="en">Invited Substitute Instructor (One Session)</span>
 <span lang="zh">受邀代课讲师（一次课程）</span></p>
-<p class="course-description"><span lang="ja">経営組織論の主要理論と研究動向を学ぶ大学院修士課程の演習科目。組織行動、人材マネジメント、組織文化、組織変革、多様性マネジメントを扱い、研究発表と討論を通じて学術研究を批判的に検討する。2026年12月21日に1コマの代講を担当し、修士課程の大学院生5名による研究発表に講評と助言を行った。テーマは、管理職登用におけるジェンダー格差、事業戦略と人材戦略の整合性、従業員の定着、顧客の無礼な言動、時間外のICT利用に関連する知識隠蔽であった。研究課題、理論的枠組み、仮説、定量的・定性的研究設計について社会学と経営学の視点から検討し、研究の学術的意義と今後の発展方向について助言した。</span>
-<span lang="en">This graduate seminar examines major theories and research developments in organizational management, including organizational behavior, human resource management, organizational culture, organizational change, and diversity management. It emphasizes critical engagement with academic research through presentations and discussion. The invited substitute instructor conducted one seminar session on December 21, 2026, providing academic feedback on presentations by five master’s students. Topics included gender inequality in managerial promotion, alignment between business and human resource strategies, employee retention, customer incivility, and knowledge hiding associated with after-hours ICT use. Feedback addressed research questions, theoretical frameworks, hypotheses, and quantitative and qualitative research designs. Sociological and management perspectives were used to discuss each topic’s academic significance and possible directions for further development. The session involved feedback on research presentations and did not constitute formal supervision of master’s theses.</span>
-<span lang="zh">本课程面向经营学硕士研究生，围绕组织行为、人力资源管理、组织文化、组织变革和多样性管理等领域，通过研究发表与讨论培养对学术研究的批判性理解。本人于2026年12月21日承担一次研讨课代讲，对5名硕士生的研究发表进行学术点评与助言。主题包括管理职务晋升中的性别差异、经营战略与人事战略的协调、员工留任、顾客失礼行为，以及工作时间外使用信息通信技术所关联的知识隐匿。点评结合社会学与经营学视角，围绕研究问题、理论框架、假设以及量化和质性研究设计提出建议，并讨论研究的学术意义与后续发展方向。此次工作为研究发表点评与助言，不属于硕士论文的正式指导。</span></p>
+<p class="course-description"><span lang="ja">経営組織論の主要理論と研究動向を学ぶ大学院演習科目。組織行動、人的資源管理、組織文化、組織変革、ダイバーシティ・マネジメントなどを対象に、研究発表と討論を通じて理論的理解と研究能力を深める。2026年12月21日、担当教員の依頼を受け、1コマの代講を担当した。修士課程の大学院生5名による研究発表に講評・助言を行い、テーマは女性管理職の昇進と組織的公正、経営戦略と人事戦略の整合性、従業員の定着意向と組織社会化、顧客の無礼な言動と従業員感情・組織行動、時間外のICT利用と心理的ストレス・知識隠蔽であった。組織社会学、組織行動論、人材マネジメントの視点から、研究課題、理論的枠組み、仮説モデル、定量的・定性的研究設計、変数の操作化、因果メカニズム、経験的資料と理論的解釈の関係を検討し、理論的意義と研究の発展方向について助言した。修士論文の正式な指導ではなく、研究発表への講評・助言を担当した。</span>
+<span lang="en">This graduate seminar introduces major theories and research developments in organizational management, including organizational behavior, human resource management, organizational culture, organizational change, and diversity management. Presentations and discussion deepen theoretical understanding and research skills. At the course instructor’s invitation, one substitute session was conducted on December 21, 2026. Academic feedback was provided on research presentations by five master’s students. Topics included women’s promotion to management and organizational fairness; alignment between business and human resource strategies; employee retention and organizational socialization; customer incivility, employee emotions, and organizational behavior; and after-hours ICT use, psychological stress, and knowledge hiding. Drawing on organizational sociology, organizational behavior, and human resource management, feedback addressed research questions, theoretical frameworks, hypothesis models, quantitative and qualitative research designs, operationalization of variables, causal mechanisms, and the relation between empirical material and theoretical interpretation. The session focused on academic feedback and advice on research presentations, rather than formal supervision of master’s theses.</span>
+<span lang="zh">本课程为经营组织论研究生研讨课，介绍经营组织领域的主要理论与研究动向，涉及组织行为、人力资源管理、组织文化、组织变革和多样性管理等主题，通过研究发表与讨论深化理论理解和研究能力。本人应任课教师邀请，于2026年12月21日承担一次代讲，对5名硕士生的研究发表进行学术点评与助言。研究主题包括女性管理职晋升与组织公平、经营战略与人事战略的协同性、员工留任意愿与组织社会化、顾客失礼行为与员工情绪及组织行为、下班后使用信息通信技术与心理压力及知识隐匿。点评结合组织社会学、组织行为学和人力资源管理视角，涉及研究问题、理论框架、假设模型、量化与质性研究设计、变量操作化、因果机制，以及经验材料与理论解释之间的关系，并讨论研究的理论意义和后续发展方向。此次工作是对研究发表进行点评与助言，不属于硕士论文的正式指导。</span></p>
 </article>
 <article class="teaching-course">
 <div class="course-heading"><h3 class="course-title"><span lang="ja">Business Management</span>
@@ -261,10 +249,105 @@ section>p strong{display:block;line-height:1.45;margin-bottom:.3em;break-after:a
 <span lang="zh">本科课程 · 英语授课</span></p>
 <p class="course-role"><span lang="ja">代講担当（1コマ）</span>
 <span lang="en">Invited Substitute Instructor (One Session)</span>
-<span lang="zh">受邀代课讲师（一次课程）</span></p>
-<p class="course-description"><span lang="ja">経営戦略、組織構造、人材マネジメント、マーケティング、企業の社会的責任（CSR）などの基礎理論と実践を学ぶ学部向け科目。ケーススタディと授業内討論を通じて、分析力と経営上の意思決定力を養う。2026年12月21日に英語による1コマの代講を担当し、NVIDIAとSonyの企業ケース発表に講評と助言を行った。NVIDIAのケースでは、ビジネスモデル、技術エコシステム、競争優位の持続可能性を検討した。Sonyのケースでは、CSR、データセキュリティと労働者の権利をめぐる危機への対応、企業評判、ステークホルダーの信頼を扱った。企業内の関係、経営判断、それを取り巻く社会環境について社会学的視点を交えて議論した。</span>
-<span lang="en">This undergraduate course introduces fundamental theories and practical applications of business management, including business strategy, organizational structure, human resource management, marketing, and corporate social responsibility (CSR). Case studies and classroom discussion support the development of analytical and managerial decision-making skills. The invited substitute instructor delivered one English-language class session on December 21, 2026, and provided feedback on student case presentations about NVIDIA and Sony. The NVIDIA case examined the company’s business model, technology ecosystem, and the sustainability of its competitive advantage. The Sony case focused on CSR, responses to data security and labor rights crises, corporate reputation, and stakeholder trust. Feedback and discussion incorporated sociological perspectives on organizational relationships, business decisions, and the broader social environment in which companies operate.</span>
-<span lang="zh">本课程面向本科生，以英语讲授经营管理的基础理论与实践，涵盖经营战略、组织结构、人力资源管理、市场营销和企业社会责任（CSR），并通过案例研究与课堂讨论培养分析和经营决策能力。本人于2026年12月21日承担一次英语课程代讲，并对学生报告的NVIDIA和Sony两个企业案例进行点评与助言。NVIDIA案例讨论商业模式、技术生态及竞争优势的可持续性。Sony案例讨论CSR、数据安全与劳动者权利危机的应对、企业声誉及利益相关者信任。点评与讨论结合社会学视角，分析组织关系、经营决策及企业所处的广泛社会环境。</span></p>
+<span lang="zh">受邀英语课程代课讲师（一次课程）</span></p>
+<p class="course-description"><span lang="ja">経営戦略、組織構造、人的資源管理、マーケティング、企業の社会的責任（CSR）など、経営学の基礎理論と実践的応用を学ぶ学部生向け英語科目。企業ケーススタディと討論を通じて、現実の経営課題を分析し、意思決定する力を養う。担当教員の依頼を受け、2026年12月21日に英語で1コマの代講を担当し、NVIDIAとSonyのケース発表に講評・助言を行った。NVIDIAのケースでは、企業の発展、ファブレス型ビジネスモデル、技術・ソフトウェアのエコシステム、マーケティング戦略、企業買収、競争優位の長期的な持続可能性を扱った。Sonyのケースでは、CSR、データセキュリティと労働者の権利をめぐる危機への対応、企業評判、ステークホルダーの信頼、組織の正統性、CSRと長期経営戦略の関係を検討した。社会学と経営学の視点から、企業の戦略的意思決定、組織間関係、ステークホルダー、より広い社会環境について議論した。</span>
+<span lang="en">This undergraduate course introduces fundamental theories and practical applications of business management, including business strategy, organizational structure, human resource management, marketing, and corporate social responsibility (CSR). Case studies and discussion develop students’ analytical and managerial decision-making skills. At the course instructor’s invitation, one English-language substitute session was conducted on December 21, 2026, with feedback and discussion on student case presentations about NVIDIA and Sony. The NVIDIA case addressed the company’s development, its fabless business model, technology and software ecosystem, marketing strategy, acquisitions, and the long-term sustainability of competitive advantage. The Sony case examined CSR, responses to crises involving data security and labor rights, corporate reputation, stakeholder trust, organizational legitimacy, and the relationship between CSR and long-term business strategy. Sociological and management perspectives informed discussion of corporate strategic decisions, interorganizational relationships, stakeholders, and the broader social environment.</span>
+<span lang="zh">本课程面向本科生，以英语介绍经营管理的基础理论与实践应用，涵盖经营战略、组织结构、人力资源管理、市场营销和企业社会责任（CSR），并通过企业案例与讨论培养分析现实经营问题和进行管理决策的能力。本人应任课教师邀请，于2026年12月21日承担一次英语课程代讲，对学生报告的NVIDIA和Sony案例进行点评与讨论。NVIDIA案例涉及企业发展历程、无晶圆厂商业模式、技术与软件生态、市场营销战略、企业收购及竞争优势的长期可持续性。Sony案例涉及CSR、数据安全和劳动权利相关危机的应对、企业声誉、利益相关者信任、组织合法性，以及CSR与长期经营战略的关系。授课结合社会学与经营学视角，讨论企业战略决策、组织间关系、利益相关者及企业所处的广泛社会环境。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">市民社会論</span>
+<span lang="en">Civil Society</span>
+<span lang="zh">市民社会论</span></h3><div class="course-date"><span lang="ja">2026年10月8日</span>
+<span lang="en">October 8, 2026</span>
+<span lang="zh">2026年10月8日</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学大学院情報科学研究科</span>
+<span lang="en">Tohoku University, Graduate School of Information Sciences</span>
+<span lang="zh">东北大学大学院信息科学研究科</span></p>
+<p class="course-level"><span lang="ja">大学院・日本語</span>
+<span lang="en">Graduate · Japanese</span>
+<span lang="zh">研究生课程 · 日语授课</span></p>
+<p class="course-role"><span lang="ja">英語による代講担当（1コマ）</span>
+<span lang="en">Invited Lecturer (One Session)</span>
+<span lang="zh">受邀授课讲师（一次课程）</span></p>
+<p class="course-description"><span lang="ja">市民社会の意義と限界を国内外の研究文献から理論的・実証的に検討する大学院科目。2026年度は寄付を中心テーマとし、寄付行為を説明する「動機のボキャブラリー」に着目して、解釈主義的アプローチの可能性と限界を考察する。2026年10月8日の第2回授業を1コマ担当し、授業設計と内容の検討に参画した。日本および国際的な寄付研究の主な展開、寄付と市民社会をめぐる研究課題と社会的背景について、独自に作成した日本語の講義資料を用いて講義した。文献レビュー、研究課題の設定、データの選択、質的・量的研究方法、研究設計を扱い、経験的事実と理論的解釈を区別し、研究方法と証拠、結論を批判的に検討することを重視した。</span>
+<span lang="en">This graduate course examines the significance and limits of civil society through domestic and international theoretical and empirical research. In 2026, it focused on charitable giving and the “vocabularies of motive” people use to explain giving, considering the possibilities and limitations of interpretive approaches. The invited lecturer delivered the second class session on October 8, 2026, contributed to course planning and discussion of teaching content, and independently prepared lecture materials in Japanese. The session covered major developments in Japanese and international research on charitable giving, the relationship between charitable giving and civil society, key research questions and their social contexts, literature review, research question development, data selection, qualitative and quantitative methods, and research design. Particular emphasis was placed on distinguishing empirical evidence from theoretical interpretation and critically examining research methods, evidence, and conclusions.</span>
+<span lang="zh">本课程通过国内外研究文献，从理论与实证层面探讨市民社会的意义与局限。2026年度课程以捐赠为主题，关注人们解释捐赠行为时使用的“动机词汇”，并讨论解释主义研究方法的可能性与局限。本人于2026年10月8日承担第二次课程的一次授课，参与课程设计与教学内容讨论，并独立制作日语讲义。授课介绍日本及国际捐赠研究的主要发展、捐赠与市民社会、研究问题及其社会背景，并讲解文献综述、研究问题设定、数据选择、质性与量化研究方法及研究设计。课程强调区分经验事实与理论解释，对研究方法、经验证据和研究结论进行批判性理解。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">人文情報科学概論</span>
+<span lang="en">Introduction to Humanities Informatics</span>
+<span lang="zh">人文信息科学概论</span></h3><div class="course-date"><span lang="ja">2025年4月～9月、2026年4月～9月</span>
+<span lang="en">April–September 2025 and April–September 2026</span>
+<span lang="zh">2025年4月至9月、2026年4月至9月</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学大学院情報科学研究科</span>
+<span lang="en">Tohoku University, Graduate School of Information Sciences</span>
+<span lang="zh">东北大学大学院信息科学研究科</span></p>
+<p class="course-level"><span lang="ja">大学院・授業言語の記載なし</span>
+<span lang="en">Graduate · Language not specified</span>
+<span lang="zh">研究生课程 · 授课语言未注明</span></p>
+<p class="course-role"><span lang="ja">ティーチング・アシスタント（TA）</span>
+<span lang="en">Teaching Assistant (TA)</span>
+<span lang="zh">助教（TA）</span></p>
+<p class="course-description"><span lang="ja">2025年度と2026年度の2年間、対面・オンライン・録画を組み合わせた授業の運営を支援した。教材の管理、学生からの質問への対応、課題の整理、出席管理、オンライン授業の運営補助を行い、担当教員による学生評価と成績の整理を支援した。</span>
+<span lang="en">Teaching support was provided in both 2025 and 2026 for a course combining in-person, online, and recorded instruction. Responsibilities included managing teaching materials, responding to student questions, organizing assignments, tracking attendance, supporting online course operations, and assisting the instructor with the organization of student evaluations and grades.</span>
+<span lang="zh">2025和2026两个年度担任课程助教，支持线下、在线与录播相结合的教学。工作包括教学材料管理、回应学生提问、整理作业、出勤管理、协助线上课程运行，以及协助任课教师整理学生评价与成绩。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">フィールドワーク論</span>
+<span lang="en">Fieldwork Methods</span>
+<span lang="zh">田野调查方法论</span></h3><div class="course-date"><span lang="ja">2025年4月～9月</span>
+<span lang="en">April–September 2025</span>
+<span lang="zh">2025年4月至9月</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学大学院情報科学研究科</span>
+<span lang="en">Tohoku University, Graduate School of Information Sciences</span>
+<span lang="zh">东北大学大学院信息科学研究科</span></p>
+<p class="course-level"><span lang="ja">大学院・授業言語の記載なし</span>
+<span lang="en">Graduate · Language not specified</span>
+<span lang="zh">研究生课程 · 授课语言未注明</span></p>
+<p class="course-role"><span lang="ja">ティーチング・アシスタント（TA）</span>
+<span lang="en">Teaching Assistant (TA)</span>
+<span lang="zh">助教（TA）</span></p>
+<p class="course-description"><span lang="ja">社会調査法の授業を支援し、教材管理と学生からの質問への対応を行った。担当教員と授業内容や進行について検討し、インタビュー、参与観察、地域でのフィールドワークの経験を社会調査法教育に結びつけた。</span>
+<span lang="en">Supported a graduate course in social research methods by managing teaching materials and responding to student questions. Course content and teaching arrangements were discussed with the instructor. Experience with interviews, participant observation, and community fieldwork informed support for social research methods education.</span>
+<span lang="zh">参与社会调查方法课程的教学支持与课程内容讨论，负责教材管理和学生提问支持，并与任课教师共同讨论课程内容及教学安排。结合访谈、参与观察和社区田野调查经验，参与社会调查方法教育。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">フィールドワーク実習</span>
+<span lang="en">Fieldwork Practicum</span>
+<span lang="zh">田野调查实习</span></h3><div class="course-date"><span lang="ja">2024年10月～2025年3月</span>
+<span lang="en">October 2024–March 2025</span>
+<span lang="zh">2024年10月至2025年3月</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学大学院情報科学研究科</span>
+<span lang="en">Tohoku University, Graduate School of Information Sciences</span>
+<span lang="zh">东北大学大学院信息科学研究科</span></p>
+<p class="course-level"><span lang="ja">大学院・授業言語の記載なし</span>
+<span lang="en">Graduate · Language not specified</span>
+<span lang="zh">研究生课程 · 授课语言未注明</span></p>
+<p class="course-role"><span lang="ja">教育・研究支援</span>
+<span lang="en">Educational and Research Support</span>
+<span lang="zh">教学与研究支援</span></p>
+<p class="course-description"><span lang="ja">教育支援活動の一環として、東北大学とオーストラリア・ニューカッスル大学によるNPO国際共同研究に参加した。日本側の研究活動を調整し、大学院生とオーストラリアの研究者と協働して、フィールドワーク、資料整理・分析、学会発表、論文執筆に取り組んだ。研究内容と成果の詳細はフィールドワーク欄に記載。</span>
+<span lang="en">As part of educational support, participated in collaborative NPO research between Tohoku University and the University of Newcastle, Australia. Coordinated research activities on the Japanese side and worked with graduate students and Australian researchers on fieldwork, data organization and analysis, conference presentations, and manuscript preparation. Further project details are provided in the fieldwork section.</span>
+<span lang="zh">作为课程支援活动的一部分，参与东北大学与澳大利亚纽卡斯尔大学的NPO国际合作研究，负责协调日方研究活动，并与研究生及澳大利亚研究人员合作参与田野调查、资料整理与分析、学会发表和论文写作。研究内容与成果详见田野调查栏目。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">全学教育科目「社会学」</span>
+<span lang="en">Introduction to Sociology</span>
+<span lang="zh">全校通识课程「社会学」</span></h3><div class="course-date"><span lang="ja">2023年度・2024年度・2025年度</span>
+<span lang="en">Academic years 2023, 2024, and 2025</span>
+<span lang="zh">2023、2024、2025学年度</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学</span>
+<span lang="en">Tohoku University</span>
+<span lang="zh">东北大学</span></p>
+<p class="course-level"><span lang="ja">学部生・授業言語の記載なし</span>
+<span lang="en">Undergraduate · Language not specified</span>
+<span lang="zh">本科生 · 授课语言未注明</span></p>
+<p class="course-role"><span lang="ja">ティーチング・アシスタント（TA）</span>
+<span lang="en">Teaching Assistant (TA)</span>
+<span lang="zh">助教（TA）</span></p>
+<p class="course-description"><span lang="ja">2023年度から2025年度まで、全学教育科目「社会学」の授業を支援した。2023年度はオンライン授業の運営、出席管理、ポスター発表の準備、成績入力を担当した。2024年度と2025年度は対面授業を支援し、2024年度はポスター発表会場の設営と運営にも参加した。</span>
+<span lang="en">Provided teaching support for a university-wide sociology course in academic years 2023, 2024, and 2025. In 2023, responsibilities included online course operations, attendance management, poster presentation preparation, and grade entry. In 2024 and 2025, support was provided for in-person classes; in 2024, assistance also included setting up and running the poster presentation venue.</span>
+<span lang="zh">2023至2025学年度连续担任东北大学全校社会学课程助教。2023年度负责在线课程运行、出勤管理、海报发表准备和成绩录入。2024及2025年度参与线下课程支持；2024年度还参与海报发表会场布置与活动运行。</span></p>
 </article>
 <h2 id="funding">
 <span lang="ja">研究課題・助成</span>
@@ -335,26 +418,170 @@ section>p strong{display:block;line-height:1.45;margin-bottom:.3em;break-after:a
 <span lang="ja">ISTRアジア太平洋地域大会　博士課程セミナー参加</span>
 <span lang="en">Participant, ISTR Asia-Pacific Regional PhD Seminar</span>
 <span lang="zh">参加 ISTR 亚太地区大会博士生研讨会</span></div></div>
-<h2 id="community"><span lang="ja">社会貢献</span>
-<span lang="en">Community service</span>
-<span lang="zh">社会贡献</span></h2>
-<div class="row"><small><span lang="ja">2025.04－現在</span>
-<span lang="en">2025.04-Now</span>
-<span lang="zh">2025.04至今</span></small><div>
-<span lang="ja">仙台観光国際協会　仙台サポーター</span>
-<span lang="en">Sendai Supporter, Sendai Tourism, Convention and International Association</span>
-<span lang="zh">仙台观光国际协会，仙台支援者</span></div></div>
-<div class="row"><small><span lang="ja">2023.04 – 2025.03</span>
-<span lang="en">2023.04 – 2025.03</span>
-<span lang="zh">2023.04 – 2025.03</span></small><div>
-<span lang="ja">仙台観光国際協会　せんだい留学生交流委員</span>
-<span lang="en">International student exchange committee member, Sendai Tourism, Convention and International Association</span>
-<span lang="zh">仙台观光国际协会，仙台留学生交流委员</span></div></div>
-<div class="row"><small><span lang="ja">2023.05－現在</span>
-<span lang="en">2023.05-Now</span>
-<span lang="zh">2023.05至今</span></small><div><span lang="ja">仙台市災害時言語ボランティア</span>
-<span lang="en">Sendai Disaster Language Volunteer</span>
-<span lang="zh">仙台市灾害应急语言志愿者</span></div></div></section></main><footer>Shengyuan Xu · Tohoku University<a href="#top">
+<h2 id="fieldwork"><span lang="ja">フィールドワーク・実践活動</span><span lang="en">Fieldwork &amp; Professional Practice</span><span lang="zh">田野调查与专业实践</span></h2>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">地域在住高齢者の認知健康プログラムの共同開発</span>
+<span lang="en">Collaborative Development of a Community-Based Cognitive Health Program for Older Adults</span>
+<span lang="zh">社区老年认知健康促进项目合作开发</span></h3>
+<p class="practice-date"><span lang="ja">2026年4月～現在</span>
+<span lang="en">April 2026–present</span>
+<span lang="zh">2026年4月至今</span></p>
+<p class="practice-place"><span lang="ja">中国・成都市｜協力機関：成都集思鳴智</span>
+<span lang="en">Chengdu, China · Partner: 成都集思鳴智</span>
+<span lang="zh">中国成都市｜合作方：成都集思鳴智</span></p>
+<p class="practice-role"><span lang="ja">企業との共同研究・実践開発</span>
+<span lang="en">Company collaboration · Research and practice development</span>
+<span lang="zh">企业合作 · 研究与实践共同开发</span></p>
+<p class="practice-description"><span lang="ja">脳・コンピュータ・インターフェース（BCI）およびヒューマン・コンピュータ・インタラクションに関わる企業と協力し、地域在住高齢者を対象とする認知健康の促進と非薬物的介入の可能性を探索している。認知機能評価、介入プログラムの設計、技術の応用、地域のサービス需要と地域福祉サービスとの接点を検討する共同開発段階にある。</span>
+<span lang="en">In collaboration with a company working in brain–computer interfaces and human–computer interaction, this ongoing project explores community-based cognitive health promotion and non-pharmacological support for older adults. The work considers cognitive assessment, intervention course design, technology applications, community service needs, and links with local welfare services. The project remains in collaborative development; no clinical validation or established intervention effects are claimed.</span>
+<span lang="zh">与涉及脑机接口和人机交互的企业合作，探索面向社区老年人的认知健康促进与非药物支持。工作内容包括认知功能评估、干预课程设计、技术应用、社区服务需求及其与社区福利服务的联系。目前处于合作开发与实践探索阶段，尚未宣称完成临床验证或取得确定的干预效果。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">日豪NPO国際共同研究</span>
+<span lang="en">Japan–Australia Collaborative NPO Research</span>
+<span lang="zh">日本与澳大利亚NPO国际合作研究</span></h3>
+<p class="practice-date"><span lang="ja">2024年10月～2025年3月</span>
+<span lang="en">October 2024–March 2025</span>
+<span lang="zh">2024年10月至2025年3月</span></p>
+<p class="practice-place"><span lang="ja">東北大学・オーストラリア・ニューカッスル大学</span>
+<span lang="en">Tohoku University · University of Newcastle, Australia</span>
+<span lang="zh">东北大学 · 澳大利亚纽卡斯尔大学</span></p>
+<p class="practice-role"><span lang="ja">日本側の研究活動調整・フィールドワーク・分析・発表・論文執筆に参加</span>
+<span lang="en">Coordinated research activities in Japan and contributed to fieldwork, analysis, presentations, and manuscript preparation</span>
+<span lang="zh">协调日方研究活动，参与田野调查、分析、发表与论文写作</span></p>
+<p class="practice-description"><span lang="ja">PlayparkやBeach CleanupなどのNPO活動を事例に、活動の過程における空間、関係、意味の変化を検討した。参与観察と質的内容分析を用い、日本側の研究活動を調整し、大学院生およびオーストラリア側の研究者と協働した。成果は2026年3月刊行の『ノンプロフィット・レビュー』25巻2号、137–148頁に掲載。論文は既存の業績欄に掲載している。</span>
+<span lang="en">The collaboration examined changes in space, relationships, and meaning through NPO activities such as Playpark and Beach Cleanup. Participant observation and qualitative content analysis were used. Research activities on the Japanese side were coordinated in collaboration with graduate students and Australian researchers. The findings appeared in Nonprofit Review, 25(2), pp. 137–148, published in March 2026; the publication is already listed in the publications section.</span>
+<span lang="zh">以Playpark和Beach Cleanup等NPO活动为案例，运用参与观察与质性内容分析，考察活动过程中空间、关系与意义的变化。本人协调日方研究活动，并与研究生及澳大利亚研究人员合作。成果发表于2026年3月刊行的《ノンプロフィット・レビュー》25卷2号，第137–148页；论文已列入网站论文栏目。</span></p><p class="practice-publication"><span lang="ja">関連論文：</span><span lang="en">Related publication: </span><span lang="zh">相关论文：</span><a href="https://doi.org/10.11433/janpora.NPR-D-25-00010"><span lang="ja">「場」の可能性を創発するNPO──空間・関係・意味の再編に着目して</span>
+<span lang="en">Emerging the Potential of “Place”: Reorganization of Space, Relationships, and Meanings</span>
+<span lang="zh">非营利组织如何创造“场所”的可能性</span></a></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">東京都内・仙台市内のNPOフィールドワーク</span>
+<span lang="en">NPO Fieldwork in Tokyo and Sendai</span>
+<span lang="zh">东京与仙台NPO田野调查</span></h3>
+<p class="practice-date"><span lang="ja">2023年～現在</span>
+<span lang="en">2023–present</span>
+<span lang="zh">2023年至今</span></p>
+<p class="practice-place"><span lang="ja">東京都・宮城県仙台市</span>
+<span lang="en">Tokyo and Sendai, Japan</span>
+<span lang="zh">日本东京、仙台</span></p>
+<p class="practice-role"><span lang="ja">NPO活動への参加・聞き取り・参与観察</span>
+<span lang="en">Participation in NPO activities, interviews, and participant observation</span>
+<span lang="zh">参与NPO活动、访谈与参与观察</span></p>
+<p class="practice-description"><span lang="ja">コミュニティ形成、子ども支援、障害者支援、NPO中間支援組織などの分野で継続的にフィールドワークを行っている。聞き取り、参与観察、NPO活動への参加を通じて、活動、社会参加の機会、地域資源、組織間協力の関係を検討する。</span>
+<span lang="en">Ongoing fieldwork in Tokyo and Sendai examines community development, support for children, support for people with disabilities, and intermediary organizations serving NPOs. Interviews, participant observation, and participation in NPO activities are used to explore organizational activities, opportunities for social participation, local resources, and interorganizational collaboration.</span>
+<span lang="zh">持续开展有关社区发展、儿童支持、残障者支持和NPO中间支援组织的田野调查。通过访谈、参与观察和参与NPO活动，关注NPO活动、社会参与机会、地域资源及组织合作关系。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">仙台市都市近郊農村のフィールドワーク</span>
+<span lang="en">Rural Community Fieldwork in the Sendai Suburbs</span>
+<span lang="zh">仙台城市近郊农村田野调查</span></h3>
+<p class="practice-date"><span lang="ja">2022年～現在</span>
+<span lang="en">2022–present</span>
+<span lang="zh">2022年至今</span></p>
+<p class="practice-place"><span lang="ja">宮城県仙台市青葉区芋沢地区および周辺農村</span>
+<span lang="en">Imozawa area, Aoba Ward, Sendai, and surrounding rural communities</span>
+<span lang="zh">宫城县仙台市青叶区芋泽地区及周边农村</span></p>
+<p class="practice-role"><span lang="ja">農村社会・農業プロジェクト・地域振興に関する継続的調査</span>
+<span lang="en">Ongoing research on rural society, agricultural projects, and community development</span>
+<span lang="zh">持续开展农村社会、农业项目与社区发展的田野调查</span></p>
+<p class="practice-description"><span lang="ja">稲作や農業プロジェクト、コミュニティ形成、地域振興をめぐるフィールドワークを行っている。農業活動、地域資源、住民間の協力、都市と農村の関係、農村社会の持続的な発展に注目する。</span>
+<span lang="en">Fieldwork examines rural society, rice cultivation, agricultural projects, community development, and regional revitalization in the Imozawa area and nearby rural communities. The research focuses on agricultural activity, local resources, resident collaboration, urban–rural relations, and the sustainability of rural communities.</span>
+<span lang="zh">在仙台市青叶区芋泽地区及周边农村开展与农村社会、农业项目、稻作、社区发展和地域振兴有关的田野调查，关注农业活动、地域资源、居民合作、城乡关系及农村社会的持续发展。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">成都における地域福祉と高齢者支援</span>
+<span lang="en">Community Welfare and Older Adult Support in Chengdu</span>
+<span lang="zh">成都社区福利与老年支持研究</span></h3>
+<p class="practice-date"><span lang="ja">地域との接点：2020年～｜継続的な研究・実践：2023年～現在</span>
+<span lang="en">Community engagement since 2020 · Sustained research and practice since 2023</span>
+<span lang="zh">社区接触：2020年起｜持续研究与实践：2023年至今</span></p>
+<p class="practice-place"><span lang="ja">中国・成都市（清波社区など）</span>
+<span lang="en">Chengdu, China, including Qingbo Community</span>
+<span lang="zh">中国成都市（包括清波社区）</span></p>
+<p class="practice-role"><span lang="ja">地域での接触・参加を通じた研究と実践</span>
+<span lang="en">Research and practice through ongoing community engagement</span>
+<span lang="zh">通过社区接触与参与开展研究和实践</span></p>
+<p class="practice-description"><span lang="ja">2020年に地域との接点を持ち、2023年から継続的な研究・実践を行っている。地域の高齢化、高齢者の認知健康、地域福祉サービス、社会参加、支援資源に注目し、地域組織、住民の生活、社会福祉サービスの関係を地域への参加と実地接触を通じて検討する。</span>
+<span lang="en">Initial community engagement began in 2020, followed by sustained research and practice from 2023 onward. The work focuses on population aging, cognitive health among older adults, community welfare services, social participation, and support resources. Community engagement and field contact inform the study of relationships among local organizations, residents’ lives, and social welfare services.</span>
+<span lang="zh">2020年开始接触当地社区，2023年起持续开展研究与实践。关注社区老龄化、老年认知健康、社区福利服务、社会参与和支持资源，并通过社区参与和实地接触研究社区组织、居民生活与社会福利服务之间的关系。</span></p></article>
+<h2 id="community"><span lang="ja">地域・社会活動</span><span lang="en">Community Engagement &amp; Knowledge Sharing</span><span lang="zh">社区参与与知识传播</span></h2>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">仙台サポーター</span>
+<span lang="en">Sendai Supporter</span>
+<span lang="zh">仙台支持者</span></h3>
+<p class="practice-date"><span lang="ja">2025年4月～現在</span>
+<span lang="en">April 2025–present</span>
+<span lang="zh">2025年4月至今</span></p>
+<p class="practice-place"><span lang="ja">日本・仙台市｜仙台観光国際協会</span>
+<span lang="en">Sendai, Japan · Sendai Tourism, Convention and International Association</span>
+<span lang="zh">日本仙台市 · 仙台观光国际协会</span></p>
+<p class="practice-role"><span lang="ja">地域活動・国際交流・異文化交流への参加</span>
+<span lang="en">Participation in community activities and intercultural exchange</span>
+<span lang="zh">参与社区活动、国际交流与跨文化交流</span></p>
+<p class="practice-description"><span lang="ja">仙台観光国際協会の仙台サポーターとして、地域活動、国際交流、異文化交流に参加し、地域住民、留学生、多様な文化的背景を持つ人々との協働経験を重ねている。</span>
+<span lang="en">As a Sendai Supporter with the Sendai Tourism, Convention and International Association, participates in community activities, international exchange, and intercultural exchange with local residents, international students, and people from diverse cultural backgrounds.</span>
+<span lang="zh">作为仙台观光国际协会的仙台支持者，参与社区活动、国际交流和跨文化交流，积累与当地居民、留学生及不同文化背景群体合作的经验。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">せんだい留学生交流委員</span>
+<span lang="en">International Student Exchange Committee, Sendai</span>
+<span lang="zh">仙台留学生交流委员</span></h3>
+<p class="practice-date"><span lang="ja">2023年4月～2025年3月</span>
+<span lang="en">April 2023–March 2025</span>
+<span lang="zh">2023年4月至2025年3月</span></p>
+<p class="practice-place"><span lang="ja">仙台観光国際協会・仙台市</span>
+<span lang="en">Sendai Tourism, Convention and International Association · Sendai</span>
+<span lang="zh">仙台观光国际协会 · 仙台市</span></p>
+<p class="practice-role"><span lang="ja">国際学生と地域住民の交流活動を支援</span>
+<span lang="en">Supported exchange between international students and local residents</span>
+<span lang="zh">支持国际学生与当地居民交流</span></p>
+<p class="practice-description"><span lang="ja">仙台観光国際協会のせんだい留学生交流委員として、留学生と地域住民の交流活動に参加し、多文化交流と地域参加を支援した。</span>
+<span lang="en">As a member of the Sendai International Student Exchange Committee, supported activities connecting international students with local residents and contributing to intercultural exchange and community participation.</span>
+<span lang="zh">担任仙台留学生交流委员，参与国际学生与当地居民之间的交流活动，支持多元文化交流与社区参与。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">災害時言語ボランティア</span>
+<span lang="en">Disaster Language Volunteer</span>
+<span lang="zh">灾害应急语言志愿者</span></h3>
+<p class="practice-date"><span lang="ja">2023年5月～現在</span>
+<span lang="en">May 2023–present</span>
+<span lang="zh">2023年5月至今</span></p>
+<p class="practice-place"><span lang="ja">仙台市</span>
+<span lang="en">City of Sendai</span>
+<span lang="zh">仙台市</span></p>
+<p class="practice-role"><span lang="ja">防災活動・外国人住民への情報支援・多言語交流</span>
+<span lang="en">Disaster preparedness, information support for foreign residents, and multilingual exchange</span>
+<span lang="zh">参与防灾活动、支持外国居民获取信息并开展多语言交流</span></p>
+<p class="practice-description"><span lang="ja">防災活動や外国人住民への情報支援、多言語での交流に参加し、災害時の情報伝達と地域の相互支援に関心を持って活動している。</span>
+<span lang="en">Participates in disaster preparedness activities, information support for foreign residents, and multilingual exchange, with a focus on disaster communication and mutual support in the community.</span>
+<span lang="zh">参与防灾活动、外国居民信息支持和多语言交流，关注灾害信息传播与社区互助。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">地域づくり・市民参加</span>
+<span lang="en">Community Development and Civic Participation</span>
+<span lang="zh">社区发展与公民参与</span></h3>
+<p class="practice-date"><span lang="ja">2023年～現在</span>
+<span lang="en">2023–present</span>
+<span lang="zh">2023年至今</span></p>
+<p class="practice-place"><span lang="ja">仙台市および周辺地域</span>
+<span lang="en">Sendai and surrounding communities</span>
+<span lang="zh">仙台及周边地区</span></p>
+<p class="practice-role"><span lang="ja">地域活動・防災・市民活動・ボランティア・国際交流・地域ラジオへの継続的な参加</span>
+<span lang="en">Ongoing participation in community development, disaster preparedness, civic activities, volunteering, international exchange, and local radio</span>
+<span lang="zh">持续参与社区建设、防灾、市民活动、志愿服务、国际交流和地方广播</span></p>
+<p class="practice-description"><span lang="ja">地域づくり、防災、市民活動、ボランティア、国際交流、地域ラジオに関わる活動に継続的に参加している。地域社会における人々の関係、住民参加、組織間協力に関心を持つ。</span>
+<span lang="en">Ongoing participation in community development, disaster preparedness, civic activities, volunteering, international exchange, and local radio in Sendai and surrounding areas. The experience informs an interest in social relationships, resident participation, and organizational collaboration in local communities.</span>
+<span lang="zh">持续参与仙台及周边地区的社区建设、防灾、市民活动、志愿服务、国际交流和地方广播活动，关注地域社会中的社会关系、居民参与与组织合作。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">知齢研学社</span>
+<span lang="en">Public Communication on Cognitive Health and Aging</span>
+<span lang="zh">知龄研学社：认知健康与老龄研究传播</span></h3>
+<p class="practice-date"><span lang="ja"></span>
+<span lang="en">Currently active</span>
+<span lang="zh">持续运营</span></p>
+<p class="practice-place"><span lang="ja">中国・WeChat公式アカウント</span>
+<span lang="en">China · WeChat Official Account</span>
+<span lang="zh">中国 · 微信公众号</span></p>
+<p class="practice-role"><span lang="ja">研究知見の社会発信を企画・運営</span>
+<span lang="en">Founded and operates a public scholarship platform</span>
+<span lang="zh">创立并运营研究知识传播平台</span></p>
+<p class="practice-description"><span lang="ja">「知齢研学社」を創立・運営し、高齢者の認知健康、認知障害予防、非薬物的介入、地域支援、認知症にやさしい地域づくりに関する研究と実践を一般向けに紹介している。中国、日本、その他の国・地域の学術研究と地域実践を取り上げ、研究知識の社会発信を行う。</span>
+<span lang="en">Founded and operates 知齢研学社, a WeChat public account sharing research and practice on cognitive health in aging, prevention of cognitive impairment, non-pharmacological support, community services, and dementia-friendly communities. The platform introduces academic studies and community practices from China, Japan, and other countries as public scholarship and knowledge dissemination.</span>
+<span lang="zh">创立并运营“知龄研学社”微信公众号，面向公众介绍老年认知健康、认知障碍预防、非药物干预、社区支持以及认知症友好型社区等研究与实践，分享中国、日本及其他国家和地区的学术研究与社区实践，开展研究知识的社会传播。</span></p></article></section></main><footer>Shengyuan Xu · Tohoku University<a href="#top">
 <span lang="ja">ページ上部へ ↑</span>
 <span lang="en">Back to top ↑</span>
 <span lang="zh">返回顶部 ↑</span></a></footer>
