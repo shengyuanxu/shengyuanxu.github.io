@@ -21,13 +21,13 @@
 <script>
 'use strict';
 const $=s=>document.querySelector(s),el=(tag,txt)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
-const api='https://api.github.com/repos/shengyuanxu/shengyuanxu.github.io/contents/index.html',names={ja:'日本語',en:'English',zh:'中文'},groups={profile:'个人资料',research:'研究简介',keywords:'研究关键词',education:'教育背景',papers:'论文',talks:'会议报告',funding:'研究资助',teaching:'教学经历',service:'学术服务 · 学会',seminars:'博士生研讨会',community:'社会贡献',files:'照片与简历'};
+const api='https://api.github.com/repos/shengyuanxu/shengyuanxu.github.io/contents/index.html',names={ja:'日本語',en:'English',zh:'中文'},groups={profile:'个人资料',research:'研究简介',keywords:'研究关键词',education:'教育背景',papers:'论文',talks:'会议报告',funding:'研究资助',teaching:'教学经历',fieldwork:'田野调查与专业实践',service:'学术服务 · 学会',seminars:'博士生研讨会',community:'社区参与与知识传播',files:'照片与简历'};
 let doc,sha='',base='',tab='profile',lang='zh',idx=0,dirty=false,timer,db,seq=0;
 const q=s=>doc.querySelector(s),edit=$('#edit'),frame=$('iframe'),statusText=v=>$('#state').textContent=v,msg=v=>$('#msg').textContent=v;
 function btn(root,label,fn,cls=''){let b=el('button',label);b.className=cls;b.onclick=fn;root.append(b);return b}
 function parse(html){
  const d=new DOMParser().parseFromString(html,'text/html');
- if(!['aside h1','aside img','#education','#talks','#papers','#service','details summary'].every(s=>d.querySelector(s)))throw Error('首页结构已改变，无法安全编辑。');
+ if(!['aside h1','aside img','#education','#talks','#papers','#teaching','#fieldwork','#service','#community','details summary'].every(s=>d.querySelector(s)))throw Error('首页结构已改变，无法安全编辑。');
  return d
 }
 function html(){
@@ -60,7 +60,7 @@ function preview(){
  frame.onload=()=>{let node=frame.contentDocument.querySelector('[data-preview-target]');if(node&&!['profile','files'].includes(tab))frame.contentWindow.scrollTo(0,Math.max(0,node.getBoundingClientRect().top-80))};
  frame.srcdoc='<!doctype html>'+d.outerHTML
 }
-function change(){let opt=$("#pick")?.selectedOptions[0];if(opt){let n=target();opt.textContent=(idx+1)+". "+((n.matches("article")?n.querySelector("a"):local(n))?.textContent.trim()||"新条目").slice(0,70)}dirty=true;seq++;statusText('有未保存的修改');clearTimeout(timer);timer=setTimeout(preview,220)}
+function change(){let opt=$("#pick")?.selectedOptions[0];if(opt){let n=target();opt.textContent=(idx+1)+". "+((n.matches(".teaching-course")?n.querySelector(".course-title span[lang=\""+lang+"\"]"):n.matches(".practice-card")?n.querySelector(".practice-title span[lang=\""+lang+"\"]"):n.matches("article")?n.querySelector("a"):local(n))?.textContent.trim()||"新条目").slice(0,70)}dirty=true;seq++;statusText('有未保存的修改');clearTimeout(timer);timer=setTimeout(preview,220)}
 function field(label,value,fn,multi=false){
  let l=el('label',label),input=el(multi?'textarea':'input');input.value=value;if(multi)input.rows=Math.min(8,Math.max(2,Math.ceil(value.length/43)));
  input.oninput=()=>{try{fn(input.value);input.setCustomValidity('');change()}catch(err){input.setCustomValidity(err.message);input.reportValidity()}};
@@ -191,6 +191,25 @@ function teachingCourse(n){
   rich(label+' · '+names[lang],s,s,multi)
  }
 }
+function practiceCard(n){
+ for(let [selector,label,multi] of [
+  ['.practice-title','项目或活动名称',false],
+  ['.practice-date','时间',false],
+  ['.practice-place','地点与合作机构',false],
+  ['.practice-role','本人角色',false],
+  ['.practice-description','内容简介',true]
+ ]){
+  const node=n.querySelector(selector),s=local(node);
+  rich(label+' · '+names[lang],s,s,multi)
+ }
+ const a=n.querySelector('.practice-publication a');
+ if(a){
+  rich('关联论文标题 · '+names[lang],local(a),f=>local(a).replaceChildren(f),true);
+  field('相关论文 DOI',a.getAttribute('href')||'',v=>{
+   v=url(v);n.querySelectorAll('.practice-publication a').forEach(linkNode=>link(linkNode,v))
+  })
+ }
+}
 function article(n){
  let a=n.querySelector('a'),meta=n.lastElementChild;
  rich('原题（三语共用）',a,f=>(a.querySelector('[itemprop=name]')||a).replaceChildren(f));
@@ -218,6 +237,12 @@ function add(arr){
   let item=el(tag);item.className=cls;tri(item);n.append(item)
  }
  }
+ else if(['fieldwork','community'].includes(tab)){
+ n=el('article');n.className='practice-card';
+ for(let [tag,cls] of [['h3','practice-title'],['p','practice-date'],['p','practice-place'],['p','practice-role'],['p','practice-description']]){
+  let item=el(tag);item.className=cls;tri(item);n.append(item)
+ }
+ }
  else if(['papers','talks'].includes(tab)){n=el('article');n.append(el('a'),tri(el('div')),el('div'))}
  else{n=el('div');n.className='row';let box=tri(el('div'));n.append(separateDates()?tri(el('small')):el('small'),box);
  for(let s of box.children){if(tab==='funding')s.append(el('a'));if(tab==='education'||tab==='funding')s.append(el('br'),el('small'))}}
@@ -227,14 +252,14 @@ function separateDates(){return ['service','seminars','community'].includes(tab)
 function list(){
  if(!doc.getElementById(tab)){edit.append(el('p','此草稿尚未分栏，请先下载备份并刷新加载最新版。'));return}
  let arr=group(tab),s=el('select');s.id='pick';s.setAttribute('aria-label','选择条目');idx=Math.min(idx,Math.max(0,arr.length-1));
- arr.forEach((n,i)=>{let title=n.matches('.teaching-course')?n.querySelector('.course-title')?.querySelector('span[lang="'+lang+'"]')?.textContent:n.matches('article')?n.querySelector('a')?.textContent:local(n)?.textContent||n.textContent;
+ arr.forEach((n,i)=>{let title=n.matches('.teaching-course')?n.querySelector('.course-title')?.querySelector('span[lang="'+lang+'"]')?.textContent:n.matches('.practice-card')?n.querySelector('.practice-title')?.querySelector('span[lang="'+lang+'"]')?.textContent:n.matches('article')?n.querySelector('a')?.textContent:local(n)?.textContent||n.textContent;
  s.add(new Option((i+1)+'. '+(title.trim()||'新条目').slice(0,70),i))});
  s.value=idx;s.onchange=()=>{if(!valid()){s.value=idx;return}idx=+s.value;render()};edit.append(s);
  let bar=el('div');bar.className='actions';edit.append(bar);btn(bar,'＋ 新增',()=>valid()&&add(arr),'primary');
  let n=arr[idx];if(!n)return;
  for(let [l,d] of [['上移',-1],['下移',1]])btn(bar,l,()=>{if(!valid())return;arr.splice(idx,1);idx+=d;arr.splice(idx,0,n);arrange(arr)}).disabled=!arr[idx+d];
  btn(bar,'删除',()=>{if(confirm('删除这一条的全部语言版本？发布后才会对外生效。')){arr.splice(idx,1);n.remove();arrange(arr)}},'danger');
- if(n.matches('.teaching-course'))teachingCourse(n);else if(n.matches('article'))article(n);
+ if(n.matches('.teaching-course'))teachingCourse(n);else if(n.matches('.practice-card'))practiceCard(n);else if(n.matches('article'))article(n);
  else{if(n.matches('.row')){
  const date=n.firstElementChild,part=local(date);
  rich(part?'日期 · '+names[lang]+'（各语言独立）':'日期（三语共用）',part||date,part||date,false);
@@ -312,8 +337,8 @@ function render(){
 function valid(){return [...edit.querySelectorAll('input,textarea')].every(n=>n.reportValidity())}
 function ready(){
  if(!valid())return false;
- for(let id of ['papers','talks','teaching','education','service','seminars','community','funding','research']){
- let i=group(id).findIndex(n=>n.matches('.teaching-course')?[...n.querySelectorAll('span[lang]')].some(s=>!s.textContent.trim()):n.matches('article')?!n.querySelector('a')?.textContent.trim():[...n.querySelectorAll('span[lang]')].some(s=>!s.textContent.trim()));
+ for(let id of ['papers','talks','teaching','fieldwork','education','service','seminars','community','funding','research']){
+ let i=group(id).findIndex(n=>n.matches('.teaching-course,.practice-card')?[...n.querySelectorAll('span[lang]')].some(s=>!s.textContent.trim()):n.matches('article')?!n.querySelector('a')?.textContent.trim():[...n.querySelectorAll('span[lang]')].some(s=>!s.textContent.trim()));
  if(i>=0){tab=id;idx=i;render();msg(groups[id]+'第 '+(i+1)+' 条缺少原题或某个语言的内容，请补全。');return false}}
  msg('');return true
 }
