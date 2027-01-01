@@ -11,8 +11,8 @@ function renderAcademicSection(document, location, previewSection) {
 
   document.body.classList.add('section-preview', 'section-' + section);
   const header = document.querySelector('body > header');
-  const brand = document.createElement('a');
-  brand.className = 'preview-brand';
+  const brand = header.querySelector('.cv-home') || document.createElement('a');
+  brand.classList.add('preview-brand');
   brand.href = language === 'ja' ? 'index.html' : language + '.html';
   brand.textContent = 'Shengyuan XU';
   header.prepend(brand);

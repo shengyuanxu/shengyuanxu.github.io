@@ -225,7 +225,76 @@ body.section-research .research-profile #keywords .topic dd > span > span {
   margin:0;
   font-size:1em;
 }
-</style></head><body id="top"><header><nav><a href="#research">
+/* Full CV: use the homepage keyword treatment and a restrained palette. */
+body:not(.section-preview) {
+  --cv-plum:#513564;
+  --cv-teal:#3e6559;
+  --cv-blue:#215771;
+  --cv-bronze:#805135;
+  --cv-copy:#302b35;
+  color:var(--cv-copy);
+  background:#fcfbf9;
+}
+.cv-home {
+  color:#392d58;
+  font:normal 1.32rem/1.2 var(--en);
+  flex:none;
+  white-space:nowrap;
+}
+body:not(.section-preview)>header .langs {margin-inline-start:auto}
+body:not(.section-preview)>header nav {gap:6px 14px}
+body:not(.section-preview) aside {
+  background:linear-gradient(150deg,#edf4f1,#fff 78%);
+  border-color:#d9e6df;
+}
+body:not(.section-preview) h2 {color:var(--cv-plum);border-bottom-color:#d9cede}
+body:not(.section-preview) :is(.service-sub,.course-title,.practice-title) {color:var(--cv-teal)}
+body:not(.section-preview) main :is(a,summary) {color:var(--cv-blue)}
+body:not(.section-preview) :is(.row small,.course-date,.practice-date) {color:var(--cv-bronze)}
+body:not(.section-preview) article div {color:#51495b}
+body:not(.section-preview) #keywords {
+  display:block;
+  margin:28px 0 0;
+  padding:20px 0 0;
+  border:0;
+  border-top:1px solid #ded7e6;
+  border-radius:0;
+  background:none;
+  font-size:inherit;
+}
+body:not(.section-preview) #keywords h3 {
+  margin:0 0 12px;
+  color:var(--cv-plum);
+  font-size:1.15em;
+}
+body:not(.section-preview) #keywords .topic {
+  display:grid;
+  grid-template-columns:minmax(7em,10em) minmax(0,1fr);
+  gap:10px;
+  margin:0 0 9px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+}
+body:not(.section-preview) #keywords .topic dt {margin:0;color:var(--cv-teal);font-weight:bold}
+body:not(.section-preview) #keywords .topic dd > span {display:flex;flex-wrap:wrap;gap:4px 16px}
+body:not(.section-preview) #keywords .topic dd > span > span {
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  color:#51495b;
+  font-size:inherit;
+}
+@media(max-width:850px) {
+  body:not(.section-preview)>header {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  body:not(.section-preview)>header nav {grid-row:2;grid-column:1/-1}
+}
+@media(max-width:620px) {
+  body:not(.section-preview) #keywords .topic {grid-template-columns:1fr;gap:5px;margin-bottom:13px}
+}
+</style></head><body id="top"><header><a class="cv-home" href="index.html">Shengyuan XU</a><nav><a href="#research">
 <span lang="ja">研究</span>
 <span lang="en">Research</span>
 <span lang="zh">研究</span></a><a href="#education">
@@ -752,9 +821,11 @@ const requestLang=new URLSearchParams(location.search).get('lang');
 const fileLang=location.pathname.split('/').pop().split('.')[0];
 const preferred=[requestLang,fileLang,navigator.language.slice(0,2),'ja'].find(k=>supported.includes(k));
 document.documentElement.lang=preferred;
+document.querySelector('header .cv-home').href=preferred==='ja'?'index.html':preferred+'.html';
 document.querySelectorAll('[data-lang]').forEach(a=>{
  if(a.lang===preferred)a.setAttribute('aria-current','page');
- a.addEventListener('click',()=>{a.hash=location.hash});
+ const cvPath=location.protocol==='file:'?'homepage-sections-preview.html':'ja.html';
+ a.href=cvPath+'?lang='+a.dataset.lang+location.hash;
 });
 const more=document.querySelector('details');let prior;
 window.onbeforeprint=()=>{prior=more.open;more.open=true};

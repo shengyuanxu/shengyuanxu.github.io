@@ -414,7 +414,7 @@ function render(){
  const home=tab==='home', homeEditor=$('#homeEditor');
  homeEditor.hidden=!home;
  $('#contentEditor').hidden=home;
- for(const id of ['save','download','publish']) $('#'+id).hidden=home;
+ for(const id of ['save','download']) $('#'+id).hidden=home;
  if(home){
   if(!homeEditor.hasAttribute('src'))homeEditor.src='homepage-editor.html?embedded=1';
   else homeEditor.contentWindow.postMessage({type:'academic-home-language',language:lang},'*');
@@ -445,7 +445,17 @@ function ready(){
 $('#mobile').onclick=()=>{$('#mobile').textContent=$('#view').classList.toggle('mobile')?'完整宽度':'手机宽度'};
 $('#save').onclick=async()=>{if(!valid())return;if(!$("#draft").hidden&&!confirm("覆盖此浏览器中先前保存的草稿？"))return;let revision=seq;try{if(!db)throw Error();await dbop('put',{html:html(),sha});if(seq===revision){dirty=false;statusText('草稿已保存 · 未发布');$('#draft').hidden=true}}catch{msg('本地保存失败，请下载网页备份。')}};
 $('#download').onclick=()=>{if(!ready())return;let a=el('a');a.download='profile-source.html';a.href=URL.createObjectURL(new Blob([html()],{type:'text/html;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
-$('#publish').onclick=()=>{if(!ready())return;$('#result').textContent=sha?'':'未能获取准确的仓库版本，请下载备份并刷新页面后重试。';$('#send').disabled=!sha;$('#modal').showModal()};
+$('#publish').textContent='发布到 GitHub';
+$('#publish').onclick=()=>{
+ if(tab==='home'){
+  $('#homeEditor').contentWindow.postMessage({type:'academic-publish-home'},'*');
+  return;
+ }
+ if(!ready())return;
+ $('#result').textContent=sha?'':'未能获取准确的仓库版本，请下载备份并刷新页面后重试。';
+ $('#send').disabled=!sha;
+ $('#modal').showModal();
+};
 $('#cancel').onclick=()=>$('#modal').close();$('#modal').onclose=()=>$('#token').value='';
 function encode(s){let a=new TextEncoder().encode(s),b='';for(let i=0;i<a.length;i+=24576)b+=btoa(String.fromCharCode(...a.subarray(i,i+24576)));return b}
 async function readRepo(){
