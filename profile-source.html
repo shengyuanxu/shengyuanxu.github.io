@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html.section-pending body{visibility:hidden}</style>
+<script>
+(() => {
+  const section = new URLSearchParams(location.search).get('section');
+  const sections = ['research', 'education', 'papers', 'talks', 'teaching', 'funding', 'service', 'fieldwork', 'community'];
+  if (sections.includes(section) || (/\/ja\.html$/.test(location.pathname) && location.hash === '#research')) {
+    document.documentElement.classList.add('section-pending');
+  }
+})();
+</script>
+<title>許晟源（キョ セイゲン）· Shengyuan Xu · 许晟源 | 東北大学</title>
+<meta name="description" content="許 晟源（キョセイゲン）／ Shengyuan Xu ／ 许晟源 · 東北大学 Tohoku University. Research and publications on giving, volunteering, nonprofit organizations and ageing.">
+<link rel="canonical" href="https://shengyuanxu.github.io/">
+<link rel="alternate" hreflang="ja" href="https://shengyuanxu.github.io/ja.html">
+<link rel="alternate" hreflang="en" href="https://shengyuanxu.github.io/en.html">
+<link rel="alternate" hreflang="zh" href="https://shengyuanxu.github.io/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://shengyuanxu.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="許晟源（キョ セイゲン）· Shengyuan Xu · 许晟源 | 東北大学">
+<meta property="og:description" content="許 晟源（キョセイゲン）／ Shengyuan Xu ／ 许晟源 · 東北大学 Tohoku University. Research and publications on giving, volunteering, nonprofit organizations and ageing.">
+<meta property="og:url" content="https://shengyuanxu.github.io/">
+<meta property="og:locale" content="ja_JP">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://shengyuanxu.github.io/","inLanguage":"ja","mainEntity":{"@type":"Person","@id":"https://shengyuanxu.github.io/#person","name":"Shengyuan Xu","givenName":"Shengyuan","familyName":"Xu","alternateName":["許 晟源","許晟源","许晟源","キョ セイゲン","キョセイゲン","Xu Shengyuan"],"url":"https://shengyuanxu.github.io/","sameAs":["https://researchmap.jp/xushengyuan","https://orcid.org/0009-0005-3363-7619"],"affiliation":{"@type":"CollegeOrUniversity","name":"Tohoku University","alternateName":"東北大学","url":"https://www.tohoku.ac.jp/"},"knowsAbout":["Charitable giving","Volunteering","Philanthropy","Nonprofit organizations","Social welfare","Ageing"]}}</script>
+<style>
+html{border-top:5px solid #183850;scroll-padding-top:18px}
+html[lang=ja] span[lang]:not([lang=ja]),html[lang=en] span[lang]:not([lang=en]),html[lang=zh] span[lang]:not([lang=zh]){display:none}
+body{max-width:1080px;margin:auto;padding:0 5%;color:#232e39;font:17px/1.85 Georgia,'Yu Mincho','Songti SC',serif;overflow-wrap:anywhere}
+header,footer,nav,.langs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 23px}
+header,footer{justify-content:space-between;padding:19px 0;border-bottom:1px solid #aebec9;font:15px/1.6 Arial,sans-serif}
+a,button,summary{color:#15547b;cursor:pointer;text-decoration:none}
+a:hover,button:hover{text-decoration:underline}
+button{background:none;border:0;font:inherit;padding:2px 0}
+.langs a{padding:2px 0}.langs a[aria-current=page]{color:#162f42;border-bottom:2px solid #a16740}
+main{display:grid;grid-template-columns:228px minmax(0,1fr);gap:6%;margin:42px 0}
+aside{font:16px/1.7 Arial,sans-serif}
+img{display:block;border:1px solid #d9dfe3}
+h1,h2{font-family:Georgia,'Yu Mincho',serif;color:#173950;font-weight:normal;line-height:1.35}
+h1{font-size:32px;margin:17px 0 2px}h2{font-size:25px;border-bottom:1px solid #b8c9d2;margin:36px 0 16px;padding-bottom:6px}h2:first-child{margin-top:0}
+p{margin:0 0 14px}aside p{margin:17px 0}aside small{letter-spacing:.06em}
+article{margin:0 0 19px;line-height:1.52;break-inside:avoid}
+article div,small{color:#52606c;font-size:15px}article a{display:block;font-size:18px;margin-bottom:3px}strong{color:#24384b}
+#keywords{margin:22px 0 0;break-inside:avoid;font-size:15px;line-height:1.95;color:#374e60}
+#keywords h3{margin:0 0 5px;color:#173950;font-size:17px;font-weight:600}
+#keywords>span>span{display:inline-block}
+#keywords>span>span:not(:last-child)::after{content:"·";margin:0 .48em 0 .72em;color:#986947}
+.row{display:grid;grid-template-columns:157px 1fr;gap:12px;margin:12px 0;line-height:1.6}
+.row small{font:14px/1.9 Arial;color:#785033}
+summary{margin:12px 0 19px;font-size:16px}footer{border-top:1px solid #aebec9;border-bottom:0}
+@media(max-width:850px){main{display:block;margin-top:24px}aside{display:flow-root;margin-bottom:30px}img{float:right;width:min(28%,140px);height:auto}header{flex-direction:column-reverse;align-items:start}nav{gap:6px 16px}.row{display:block}.row small{display:block}h1{margin-top:0;font-size:27px}}
+@media print{header,footer,button,summary{display:none}main{display:block;margin:0}aside{display:flow-root}img{float:right;width:85px;height:auto}body,article a,article div,small{font-size:10pt}h2{break-after:avoid;font-size:15pt}article{margin-bottom:9px}}
+@font-face{font-family:AcademicLatin;src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("Times");unicode-range:U+0030-0039,U+0041-005A,U+0061-007A,U+00C0-024F}
+:root{--en:"Times New Roman",Times,"Liberation Serif",serif;--ja:AcademicLatin,"MS Mincho","ＭＳ 明朝","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--zh:AcademicLatin,SimSun,"宋体","Songti SC",STSong,"Noto Serif CJK SC",serif}
+html:lang(zh),[lang="zh"]{font-family:var(--zh)}
+html:lang(ja),[lang="ja"]{font-family:var(--ja)}
+html:lang(en),[lang="en"],footer,.row>small,aside a{font-family:var(--en)}
+article{font-family:"Times New Roman",Times,"Liberation Serif","MS Mincho","ＭＳ 明朝","Hiragino Mincho ProN","Yu Mincho",serif}
+body,header,footer,aside,h1,h2,.row small{font-family:inherit}
+footer,.row>small,aside a{font-family:var(--en)}
+html:lang(en) aside>small:not(.reading)>span[lang="en"]{font-family:var(--ja)}
+/* Unified violet academic theme */
+:root{--academic-ink:#29233d;--academic-muted:#665f76;--academic-purple:#514173;--academic-soft:#f1eff7;--academic-line:#e3deed}
+html{border-top:5px solid #514173;scroll-padding-top:24px}
+body{max-width:1240px;color:var(--academic-ink);background:#faf9fc;font-size:16px;line-height:1.75}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--academic-line);box-shadow:0 4px 16px #30244f0c}
+header a, a,button,summary{color:var(--academic-purple)}
+.langs a[aria-current=page]{color:#29233d;border-color:#77669a}
+main{grid-template-columns:240px minmax(0,1fr);gap:4%;margin:34px 0}
+aside{background:linear-gradient(160deg,#f3f0f8,#fff 68%);border:1px solid var(--academic-line);border-radius:8px;padding:22px;align-self:start;box-shadow:0 10px 30px #30244f0a}
+aside img{border:1px solid #d8d0e7;border-radius:6px;max-width:100%;height:auto}
+h1,h2{color:#3d315b}
+h2{border-bottom:1px solid #d8d1e5;padding-bottom:9px;margin-top:42px}
+article{background:#fff;border:1px solid var(--academic-line);border-left:3px solid #77669a;border-radius:7px;padding:17px 19px;margin:0 0 14px;box-shadow:0 4px 14px #30244f08}
+article a{color:#493b70}article div,small{color:var(--academic-muted)}strong{color:#34284f}
+#keywords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:#f1eff7;border:1px solid var(--academic-line);border-radius:8px;padding:16px}
+#keywords h3{grid-column:1/-1;color:#514173}#keywords>span{display:block;background:#fff;border:1px solid var(--academic-line);border-radius:6px;padding:12px}
+#keywords>span>span{display:inline-block;background:#f5f3fa;border:1px solid #e6e0f0;border-radius:16px;padding:2px 8px;margin:3px;font-size:13px}
+#keywords>span>span:not(:last-child)::after{content:none}
+.row{background:#fff;border:1px solid var(--academic-line);border-radius:7px;padding:15px 17px;grid-template-columns:165px 1fr;margin:12px 0}
+.row small{color:#685986}summary{background:#f1eff7;border-radius:6px;padding:12px 15px}footer{border-color:var(--academic-line)}
+@media(max-width:850px){main{display:block}aside{margin-bottom:24px}#keywords{grid-template-columns:1fr}header{position:static}}body.section-preview{max-width:1280px;padding:0 42px;background:#faf9fc;color:#29233d}body.section-preview>header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3deed;box-shadow:0 4px 16px #30244f0c;z-index:8;padding:16px 0}.preview-brand{font:22px Georgia,serif;color:#392d58;white-space:nowrap}body.section-preview main{display:block;margin:35px 0 45px}body.section-preview main>aside{display:none}body.section-preview main>section{background:transparent;border:0;padding:0}body.section-preview h2{font:35px/1.3 Georgia,'Yu Mincho',serif;border:0;border-bottom:1px solid #d8d1e5;margin:0 0 22px;padding:0 0 13px;color:#3d315b}body.section-preview article{background:white;border:1px solid #e3deed;border-left:3px solid #77669a;border-radius:7px;padding:20px 23px;margin:0 0 15px;box-shadow:0 4px 14px #30244f08}body.section-preview .row{background:#fff;border:1px solid #e3deed;border-radius:7px;padding:17px 20px;margin:0 0 14px;grid-template-columns:170px 1fr}body.section-preview #keywords{grid-template-columns:repeat(3,minmax(0,1fr));background:#f1eff7;border:1px solid #e3deed;border-radius:8px;padding:16px}body.section-preview #keywords h3{grid-column:1/-1;color:#514173}body.section-preview #keywords>span{display:block;background:#fff;border:1px solid #e3deed;border-radius:6px;padding:12px}body.section-preview #keywords>span>span{display:inline-block;background:#f5f3fa;border:1px solid #e6e0f0;border-radius:16px;padding:2px 8px;margin:3px;font-size:13px}body.section-preview #keywords>span>span:not(:last-child)::after{content:none}body.section-preview a,body.section-preview summary{color:#514173}body.section-preview footer{padding:22px 0;color:#665f76;border-color:#e3deed}@media(max-width:800px){body.section-preview{padding:0 20px}body.section-preview>header{position:static;align-items:flex-start}.preview-brand{width:100%}body.section-preview #keywords{grid-template-columns:1fr}body.section-preview .row{display:block}body.section-preview .row small{display:block;margin-bottom:5px}}
+#keywords .topic{min-width:0;background:#fff;border:1px solid var(--academic-line);border-radius:6px;padding:12px}
+#keywords .topic dt{font-weight:600;color:#514173;margin-bottom:7px}
+#keywords .topic dd{margin:0}
+#keywords .topic dd>span>span{display:inline-block;background:#f5f3fa;border:1px solid #e6e0f0;border-radius:16px;padding:2px 8px;margin:3px;font-size:13px}
+body.section-preview [hidden]{display:none!important}body.section-preview.section-funding .row{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 22px;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:start}body.section-preview.section-funding .row>small{font-family:inherit;font-size:16px;line-height:1.7;color:#965538}body.section-preview.section-funding .row>div>span[lang]>a{display:inline;color:#17649b;font-family:inherit;font-size:18px;line-height:1.65;margin:0}body.section-preview.section-funding .row>div>span[lang]>small{display:block;margin-top:5px;color:#87563c;font-family:inherit;font-size:15px;line-height:1.75}body.section-preview.section-funding h2{margin-bottom:22px}@media(max-width:800px){body.section-preview.section-funding .row{display:grid;grid-template-columns:1fr;gap:3px;margin-bottom:18px}body.section-preview.section-funding .row>small{font-size:14px}body.section-preview.section-funding .row>div>span[lang]>a{font-size:17px}body.section-preview.section-funding .row>div>span[lang]>small{font-size:14px}}
+html[lang="ja"] #keywords .topic dd>span[lang]:not([lang="ja"]),html[lang="en"] #keywords .topic dd>span[lang]:not([lang="en"]),html[lang="zh"] #keywords .topic dd>span[lang]:not([lang="zh"]){display:none!important}
+@media(max-width:850px){#keywords{grid-template-columns:1fr}}
+/* Learn More: an editorial profile with the original no-tie portrait. */
+body.section-research {max-width:1160px;background:#fcfbf9}
+body.section-research main {margin:clamp(32px,6vw,78px) 0 65px}
+.research-profile {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(205px,31%);
+  gap:clamp(28px,6vw,82px);
+  align-items:start;
+}
+body.section-research .research-profile h2 {
+  font-weight:normal;
+  line-height:1.25;
+  font-family:inherit;
+  font-size:clamp(32px,4vw,49px);
+  border:0;
+  padding:0;
+  margin:0 0 22px;
+  scroll-margin-top:100px;
+}
+.research-profile .research-copy p {font-size:1.08rem;line-height:1.9;margin:0 0 1em}
+.research-profile .research-portrait {
+  display:block;
+  float:none;
+  width:100%;
+  height:auto;
+  max-width:325px;
+  justify-self:end;
+  border:0;
+  border-radius:5px;
+}
+body.section-research .research-profile #keywords {
+  display:block;
+  background:none;
+  border:0;
+  border-top:1px solid var(--academic-line);
+  border-radius:0;
+  padding:16px 0 0;
+  margin:24px 0 0;
+}
+body.section-research .research-profile #keywords .topic {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:0 .8em;
+  background:none;
+  border:0;
+  padding:0;
+  margin:5px 0;
+}
+body.section-research .research-profile #keywords .topic dt {margin:0}
+body.section-research .research-profile #keywords .topic dd>span>span {
+  background:none;
+  border:0;
+  padding:0;
+  margin:0 .75em 0 0;
+  color:var(--academic-muted);
+  font-size:inherit;
+}
+@media(max-width:650px) {
+  .research-profile {grid-template-columns:1fr;gap:22px}
+  .research-profile .research-portrait {width:min(65%,245px);justify-self:start;grid-row:1}
+}
+/* Use the open spacing and aligned dates of an academic CV. */
+body.section-preview:not(.section-research) {max-width:1080px;background:#fff}
+body.section-preview:not(.section-research) h2 {font-family:inherit;font-size:clamp(28px,4vw,35px);color:#362b4d}
+body.section-preview:not(.section-research) :is(article,.row) {
+  background:none;border:0;border-radius:0;box-shadow:none;
+}
+body.section-preview:not(.section-research) article {
+  padding:0 0 20px;margin:0 0 21px;border-bottom:1px solid var(--academic-line);font-family:inherit;
+}
+body.section-preview:not(.section-research) article > a {font-size:1.2rem;color:#234d70}
+body.section-preview:not(.section-research) .row {
+  display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;
+  padding:0;margin:0 0 22px;font-size:1.15rem;
+}
+body.section-preview:not(.section-research) .row small {color:#805135;font-family:inherit}
+body.section-preview:not(.section-research) .row > div a {color:#234d70}
+body.section-preview .course-heading {display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+body.section-preview :is(.course-title,.practice-title,.service-sub) {
+  font-size:1.32rem;font-weight:normal;line-height:1.45;color:#362b4d;margin:0 0 8px;
+}
+body.section-preview .service-sub:not([hidden]) {margin:26px 0 14px}
+body.section-preview :is(.course-date,.practice-meta,.course-meta) {color:#805135}
+body.section-preview.section-papers article {padding-bottom:26px;margin-bottom:24px}
+body.section-preview.section-papers article > a {font-size:clamp(1.36rem,3vw,1.85rem);line-height:1.35}
+
+main > section > details.presentations > summary {display:none}
+@media(max-width:650px) {
+  body.section-preview:not(.section-research) .row {grid-template-columns:minmax(0,1fr);gap:3px}
+}
+/* Colour distinguishes sections, reading text and citation metadata. */
+body.section-preview {color:#302b35}
+body.section-preview :is(h2, .research-focus strong) {color:#513564}
+body.section-preview:not(.section-research) h2 {color:#513564}
+body.section-preview :is(article > a, .row > div a) {color:#215771}
+body.section-preview :is(.course-title,.practice-title,.service-sub) {color:#3e6559}
+body.section-preview article div {color:#51495b}
+body.section-preview .research-focus strong {display:block;margin-bottom:.2em}
+body.section-preview .journal-preview {
+  display:block;float:none;width:min(100%,680px);height:auto;
+  margin:12px 0 13px;padding:0;border:1px solid #e3dce9;
+  border-radius:4px;background:#fff;
+}
+html[lang="ja"] {font-size:120%}
+html[lang="ja"] body {font-size:19.2px}
+html[lang="ja"] :is(header,footer,article div,small) {font-size:18px}
+html[lang="ja"] h2 {font-size:30px}
+html[lang="ja"] body.section-preview:not(.section-research) h2 {font-size:clamp(33.6px,4.8vw,42px)}
+html[lang="ja"] body.section-research .research-profile h2 {font-size:clamp(38.4px,4.8vw,58.8px)}
+html[lang="ja"] :is(.row > small,#keywords .topic dd > span > span) {font-size:1rem}
+html[lang="ja"] body.section-preview.section-funding .row > div > span[lang] > a {font-size:1.125rem}
+html[lang="ja"] body.section-preview.section-funding .row > div > span[lang] > small {font-size:.9375rem}
+
+body > header .langs {
+  margin-inline-start:auto;
+  flex-wrap:nowrap;
+  justify-content:flex-end;
+  white-space:nowrap;
+}
+body.section-research .research-profile #keywords {
+  font-size:1.08rem;
+  line-height:1.9;
+}
+body.section-research .research-profile #keywords h3 {font-size:1.16rem}
+body.section-research .research-profile #keywords .topic {
+  display:block;
+  margin:0 0 .65em;
+}
+body.section-research .research-profile #keywords .topic dd > span {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.1em .95em;
+}
+body.section-research .research-profile #keywords .topic dd > span > span {
+  margin:0;
+  font-size:1em;
+}
+</style></head><body id="top"><header><nav><a href="#research">
+<span lang="ja">研究</span>
+<span lang="en">Research</span>
+<span lang="zh">研究</span></a><a href="#education">
+<span lang="ja">学歴</span>
+<span lang="en">Education</span>
+<span lang="zh">教育背景</span></a><a href="#papers">
+<span lang="ja">論文</span>
+<span lang="en">Publications</span>
+<span lang="zh">论文</span></a><a href="#talks">
+<span lang="ja">学会発表</span>
+<span lang="en">Presentations</span>
+<span lang="zh">会议报告</span></a><a href="#funding">
+<span lang="ja">研究助成</span>
+<span lang="en">Funding</span>
+<span lang="zh">研究资助</span></a><a href="#teaching"><span lang="ja">授業経験</span><span lang="en">Teaching</span><span lang="zh">教学经历</span></a>
+<a href="#service"><span lang="ja">学術活動</span><span lang="en">Academic Service</span><span lang="zh">学术活动</span></a>
+<a href="#fieldwork"><span lang="ja">フィールドワーク・実践活動</span><span lang="en">Fieldwork &amp; Practice</span><span lang="zh">田野调查与实践</span></a>
+<a href="#community"><span lang="ja">地域・社会活動</span><span lang="en">Community Engagement</span><span lang="zh">社区活动</span></a></nav><div class="langs"><a data-lang="ja" lang="ja" hreflang="ja" href="./ja.html">日本語</a><a data-lang="en" lang="en" hreflang="en" href="./en.html">English</a><a data-lang="zh" lang="zh" hreflang="zh" href="./zh.html">中文</a></div></header><main>
+<aside><img alt="Shengyuan Xu" height="200" src="data:image/jpeg;base64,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" width="150"><h1>
+<span lang="ja">許 晟源</span>
+<span lang="en">Shengyuan Xu</span>
+<span lang="zh">许晟源</span></h1><small style="display:block" lang="ja" class="reading">キョ セイゲン</small><small>
+<span lang="ja">Shengyuan Xu</span>
+<span lang="en">許 晟源</span>
+<span lang="zh">Shengyuan Xu</span></small><p>
+<span lang="ja">東北大学<br>大学院情報科学研究科<br>博士後期課程</span>
+<span lang="en">Doctoral Student<br>Graduate School of Information Sciences<br>Tohoku University</span>
+<span lang="zh">日本东北大学<br>信息科学研究科<br>博士研究生</span></p><p><a href="https://researchmap.jp/xushengyuan">researchmap ↗</a><br><a href="https://orcid.org/0009-0005-3363-7619">ORCID ↗</a></p><button onclick="window.print()">
+<span lang="ja">印刷・PDF保存</span>
+<span lang="en">Print / Save PDF</span>
+<span lang="zh">打印或保存为 PDF</span></button></aside>
+<section>
+<h2 id="research">
+<span lang="ja">研究について</span>
+<span lang="en">Research</span>
+<span lang="zh">研究简介</span></h2>
+<p>
+<span lang="ja">東北大学大学院情報科学研究科博士後期課程に在籍。社会学・社会福祉学を基盤として、人々の社会参加と支え合いのあり方、それを支える社会的仕組みについて研究している。主な研究関心は以下の三つである。</span>
+<span lang="en">I am a doctoral student at the Graduate School of Information Sciences, Tohoku University. Drawing on sociology and social welfare studies, I examine how people participate in society, how they support one another, and the social arrangements that make both possible. My research focuses on three areas.</span>
+<span lang="zh">目前在日本东北大学大学院信息科学研究科攻读博士学位。以社会学和社会福利学为基础，研究人们如何参与社会、彼此支持，以及支撑这些实践的社会机制。研究主要围绕以下三个方向展开。</span>
+</p>
+<p class="research-focus">
+<span lang="ja"><strong>一、寄付・ボランティアと社会参加：</strong>現在執筆中の博士論文では、若者の寄付やボランティアに着目し、これらの行為がどのように意味づけられ、語られるのかを検討している。特に、若者が自らの行為を説明する際に用いる「動機の語彙」と、それを取り巻く社会的・文化的文脈との関係に関心を持っている。</span>
+<span lang="en"><strong>1. Giving, volunteering and social participation</strong>My doctoral dissertation examines how young people make sense of and talk about their experiences of giving and volunteering. I am particularly interested in how the “vocabularies of motive” they use to explain their actions relate to the social and cultural contexts in which they speak.</span>
+<span lang="zh"><strong>一、捐赠、志愿服务与社会参与：</strong>正在撰写的博士论文聚焦青年的捐赠与志愿服务，探讨他们如何赋予这些行为意义，又如何讲述这些经历。尤其关注青年在解释自身行为时使用的“动机词汇”与其所处的社会文化情境之间的关系。</span>
+</p>
+<p class="research-focus">
+<span lang="ja"><strong>二、市民社会・非営利組織と地域社会：</strong>個人の社会参加から組織や地域社会へと視野を広げ、フィランソロピー、NPO・NGOの活動や社会的役割について研究している。特に、非営利組織の資金源と組織行動の関係、NPOが地域社会における人々の関係や「場」の形成に果たす役割に関心を持っている。また、地域社会における多様な主体の協働、まちづくりや地域ガバナンスにも研究関心を広げている。</span>
+<span lang="en"><strong>2. Civil society, nonprofit organizations and local communities</strong>Moving from individual participation to organizations and communities, I study philanthropy and the activities and social roles of nonprofits and NGOs. I examine how funding sources relate to organizational behavior and how nonprofits help people build relationships and create places to come together. My interests also include collaboration among local actors, community development and local governance.</span>
+<span lang="zh"><strong>二、公民社会、非营利组织与社区：</strong>从个人的社会参与出发，将研究视野拓展到组织与社区，考察公益慈善实践以及非营利组织和非政府组织的活动与社会作用。关注非营利组织的资金来源与组织行为之间的关系，以及非营利组织在促进社区居民建立联系、形成交往“场所”方面的作用。同时，开展社区中多元主体的协作、社区营造与地方治理相关研究。</span>
+</p>
+<p class="research-focus">
+<span lang="ja"><strong>三、社会福祉・ソーシャルワークとウェルビーイング：</strong>高齢社会における健康と生活の質に着目し、高齢者が直面する生活課題や社会的リスクについて研究している。また、地域を基盤とした健康増進や生活支援、地域福祉のあり方にも関心を持っている。</span>
+<span lang="en"><strong>3. Social welfare, social work and well-being</strong>With a focus on health and quality of life in aging societies, I study the challenges older adults face in everyday life and the social risks they encounter. I also explore how communities promote health, support daily living and organize local welfare services.</span>
+<span lang="zh"><strong>三、社会福利、社会工作与福祉：</strong>关注老龄社会中的健康与生活质量，研究老年人在日常生活中面临的困难与社会风险。开展如何依托社区促进健康、提供日常生活支持，以及社区福利的组织方式的相关研究。</span>
+</p>
+<p>
+<span lang="ja">以上の研究では、インタビューや参与観察などの質的調査、質問紙調査データを用いた量的分析、計量書誌学的分析など、研究課題に応じた多様な方法を用い、個人・組織・地域社会の相互関係を明らかにすることを目指している。</span>
+<span lang="en">Across these projects, I aim to understand how individuals, organizations and local communities shape one another. Depending on the research question, I use qualitative methods such as interviews and participant observation, quantitative analysis of survey data, and bibliometric analysis.</span>
+<span lang="zh">在这些研究中，可以根据具体问题选择研究方法，包括访谈和参与观察等质性调查、基于问卷数据的量化分析以及文献计量分析，旨在揭示个人、组织与社区之间的关系与互动机制。</span>
+</p>
+<div id="keywords"><h3><span lang="ja">研究キーワード</span><span lang="en">Research keywords</span><span lang="zh">研究关键词</span></h3>
+<dl class="topic"><dt><span lang="ja">市民社会</span><span lang="en">Civil Society</span><span lang="zh">公民社会</span></dt><dd><span lang="ja"><span>寄付</span><span>ボランティア</span><span>フィランソロピー</span><span>NPO・NGO</span><span>社会参加</span></span><span lang="en"><span>Charitable giving</span><span>Volunteering</span><span>Philanthropy</span><span>NPOs and NGOs</span><span>Social participation</span></span><span lang="zh"><span>捐赠</span><span>志愿服务</span><span>公益慈善</span><span>非营利组织与非政府组织</span><span>社会参与</span></span></dd></dl>
+<dl class="topic"><dt><span lang="ja">地域社会</span><span lang="en">Local Communities</span><span lang="zh">地域社会</span></dt><dd><span lang="ja"><span>まちづくり</span><span>高齢者福祉</span><span>若者の社会参加</span></span><span lang="en"><span>Community development</span><span>Older adult welfare</span><span>Youth social participation</span></span><span lang="zh"><span>社区营造</span><span>老年人福利</span><span>青年社会参与</span></span></dd></dl>
+<dl class="topic"><dt><span lang="ja">社会福祉</span><span lang="en">Social Welfare</span><span lang="zh">社会福利</span></dt><dd><span lang="ja"><span>ソーシャルワーク</span><span>ウェルビーイング</span></span><span lang="en"><span>Social work</span><span>Well-being</span></span><span lang="zh"><span>社会工作</span><span>福祉与幸福感</span></span></dd></dl>
+</div>
+<h2 id="education">
+<span lang="ja">学歴</span>
+<span lang="en">Education</span>
+<span lang="zh">教育背景</span></h2><div class="row"><small>2024.10 – 2027.09</small><div>
+<span lang="ja">東北大学大学院情報科学研究科　博士後期課程（修了予定）<br><small><a href="https://www.is.tohoku.ac.jp/jp/laboratory/list_dept/c07.html">コミュニケーション社会学研究室</a></small></span>
+<span lang="en">Doctoral program <br>(expected completion in September 2027)<br>Graduate School of Information Sciences, Tohoku University<br><small><a href="https://www.is.tohoku.ac.jp/jp/laboratory/list_dept/c07.html">Sociology of Communication Lab</a></small></span>
+<span lang="zh">博士在读（预计 2027 年 9 月毕业）<br>日本东北大学大学院信息科学研究科<br><small><a href="https://www.is.tohoku.ac.jp/jp/laboratory/list_dept/c07.html">传播社会学研究室</a></small></span></div></div><div class="row"><small>2022.10 – 2024.09</small><div>
+<span lang="ja">東北大学大学院情報科学研究科　博士前期課程<br><small><a href="https://www.is.tohoku.ac.jp/jp/laboratory/list_dept/c07.html">コミュニケーション社会学研究室</a></small></span>
+<span lang="en">Master’s program<br>Graduate School of Information Sciences, Tohoku University<br><small><a href="https://www.is.tohoku.ac.jp/jp/laboratory/list_dept/c07.html">Sociology of Communication Lab</a></small></span>
+<span lang="zh">硕士<br>日本东北大学大学院信息科学研究科<br><small><a href="https://www.is.tohoku.ac.jp/jp/laboratory/list_dept/c07.html">传播社会学研究室</a></small></span></div></div><div class="row"><small>2021.10 – 2022.09</small><div>
+<span lang="ja">東北大学大学院情報科学研究科　学部研究生<br><small><a href="https://www.is.tohoku.ac.jp/jp/laboratory/list_dept/c07.html">コミュニケーション社会学研究室</a></small></span>
+<span lang="en">Research Student<br>Graduate School of Information Sciences, Tohoku University<br><small><a href="https://www.is.tohoku.ac.jp/jp/laboratory/list_dept/c07.html">Sociology of Communication Lab</a></small></span>
+<span lang="zh">研究生<br>日本东北大学大学院信息科学研究科<br><small><a href="https://www.is.tohoku.ac.jp/jp/laboratory/list_dept/c07.html">传播社会学研究室</a></small></span></div></div><div class="row"><small>2016.09 – 2020.07</small><div>
+<span lang="ja">山西医科大学 人文社会科学学院　学士<br><small>ソーシャルワーク専攻</small></span>
+<span lang="en">Bachelor’s degree<br>School of Humanities and Social Sciences, Shanxi Medical University<br><small>Major in Social Work</small></span>
+<span lang="zh">学士<br>山西医科大学人文社会科学学院<br><small>社会工作专业</small></span></div></div>
+<h2 id="papers">
+<span lang="ja">査読付き論文</span>
+<span lang="en">Peer-reviewed publications</span>
+<span lang="zh">同行评审论文</span></h2>
+<article itemscope="" itemtype="https://schema.org/ScholarlyArticle"><a itemprop="url" href="https://doi.org/10.1007/s10902-026-01136-x"><span itemprop="name">Financial Well-Being of Older Adults: A Bibliometric Analysis of Knowledge Structure, Thematic Evolution, and Emerging Trends</span></a><div>
+<span lang="ja">高齢者の経済的ウェルビーイングに関する研究の知識構造と新たな潮流</span>
+<span lang="en"></span>
+<span lang="zh">老年人财务福祉研究的知识结构、主题演变与新兴趋势</span></div><div>Shaojie Qi, <strong>Shengyuan Xu</strong>, Daniel T. L. Shek <br>Journal of Happiness Studies 2026/11/20</div></article>
+<article itemscope="" itemtype="https://schema.org/ScholarlyArticle"><a itemprop="url" href="https://doi.org/10.18332/tid/226606"><span itemprop="name">Tobacco use and cognitive impairment: A bibliometric analysis of research trends and knowledge structure</span></a><div>
+<span lang="ja">認知機能障害と喫煙に関する研究動向と知識構造</span>
+<span lang="en"></span>
+<span lang="zh">认知障碍与烟草使用研究的趋势及知识结构</span></div><div><strong>Shengyuan Xu</strong>, Shaojie Qi <br>Tobacco Induced Diseases 24(August) 1-13 2026/08/27</div></article>
+<article itemscope="" itemtype="https://schema.org/ScholarlyArticle"><a itemprop="url" href="https://doi.org/10.3390/healthcare14152243"><span itemprop="name">The Evolution of Cognitive Impairment and Wellbeing Research: A Bibliometric Analysis</span></a><div>
+<span lang="ja">認知機能障害とウェルビーイング研究の変遷</span>
+<span lang="en"></span>
+<span lang="zh">认知障碍与福祉研究的演变</span></div><div><strong>Shengyuan Xu</strong>, Shaojie Qi <br>Healthcare 14(15) 2243 2026/7/23</div></article>
+<article itemscope="" itemtype="https://schema.org/ScholarlyArticle"><a itemprop="url" href="https://doi.org/10.11433/janpora.NPR-D-25-00010"><span itemprop="name">「場」の可能性を創発するNPO ── 空間・関係・意味の再編に着目して</span></a><div>
+<span lang="ja"></span>
+<span lang="en">Emerging the Potential of “Place”:  Reorganization of Space, Relationships, and Meanings</span>
+<span lang="zh">非营利组织如何创造“场所”的可能性</span></div><div>周 玉琴, 岡田 彩, <strong>許 晟源</strong>, 海日瀚, 陳 秋伊, 岩佐 優稀子, Elaine XU <br>ノンプロフィット・レビュー 25(2) 137-148 2026/3/31</div></article>
+<article itemscope="" itemtype="https://schema.org/ScholarlyArticle"><a itemprop="url" href="https://doi.org/10.11433/janpora.NPR-D-25-00001"><span itemprop="name">若者はコロナ禍の寄付をどう語るのか ── インタビューから読み解く若者の意味世界</span></a><div>
+<span lang="ja"></span>
+<span lang="en">Narratives of Youth Donations to COVID-19-Related Causes: Interpreting Their World of Meanings Through Interviews</span>
+<span lang="zh">青年如何叙述疫情期间的捐赠经历</span></div><div><strong>許 晟源</strong> <br>ノンプロフィット・レビュー 25(1) 33-47 2025/9/30</div></article>
+<article itemscope="" itemtype="https://schema.org/ScholarlyArticle"><a itemprop="url" href="https://doi.org/10.1371/journal.pone.0254988"><span itemprop="name">Trends of global health literacy research (1995–2020): Analysis of mapping knowledge domains based on citation data mining</span></a><div>
+<span lang="ja">世界のヘルスリテラシー研究の動向（1995–2020年）</span>
+<span lang="en"></span>
+<span lang="zh">全球健康素养研究趋势（1995–2020 年）</span></div><div>Shaojie Qi, Fengrui Hua, <strong>Shengyuan Xu</strong>, Zheng Zhou, Feng Liu <br>PLOS ONE 2021/8/9</div></article>
+<h2 id="talks">
+<span lang="ja">学会発表</span>
+<span lang="en">Presentations</span>
+<span lang="zh">会议报告</span></h2>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618339">Do Government Grants Enable or Constrain Nonprofit Innovation? The Mediating Role of Private Contributions Across Subsectors</a><div><strong>Shengyuan Xu</strong> (<strong>許 晟源</strong>), Chenxin Zhang (張 晨馨) <br> 55th Annual Conference of the Association for Research on Nonprofit Organizations and Voluntary Action (ARNOVA) 2026年11月20日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618243">高齢者の認知機能低下に伴う金融リスクと地域連携：日本の事例から</a><div><strong>許 晟源</strong> <br> 中国ソーシャルワーク教育協会 金融ソーシャルワーク専門委員会 第1回成渝地区双城経済圏金融ソーシャルワーク学術会議 2026年8月18日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618644">What is volunteering? Youth narratives and the social construction of public engagement in Japan</a><div><strong>Shengyuan Xu</strong> <br> 17th International Conference of the International Society for Third Sector Research (ISTR) 2026年7月16日</div></article><details class="presentations" open><summary>
+<span lang="ja">ほかの発表（13件）</span>
+<span lang="en">13 more presentations</span>
+<span lang="zh">其余 13 项报告</span></summary>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618393">How Can We Understand Youth Volunteering? Interpreting the Meanings of Public Engagement in Japan</a><div><strong>Shengyuan Xu</strong> <br> 9th ISTR International PhD Seminar 2026年7月13日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618673">日本社会における若者の寄付行動は拡大しているのか：価値認同と不安に着目して</a><div><strong>許 晟源</strong>, 石田 祐, 岡田 彩 <br> 日本NPO学会第28回研究大会 2026年6月7日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618751">被災地農業サポートにおけるボランティア参加動機：語りの分析</a><div><strong>許 晟源</strong>, 周 玉琴, 張 羽欣 <br> 日本社会関係学会第6回研究大会 2026年3月21日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618893">Shifting motives: Mapping four decades of donation motivation research (1985–2025)</a><div><strong>Shengyuan Xu</strong> <br> 54th Annual Conference of the Association for Research on Nonprofit Organizations and Voluntary Action (ARNOVA) 2025年11月21日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618876">Reimagining donation as public engagement: A study of Z-generation’s vocabularies of motive in Japan and beyond</a><div><strong>Shengyuan Xu</strong> <br> ARNOVA Doctoral Fellows Seminar 2025年11月19日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618921">日本における「農業女子プロジェクト」の制度ロジックと政策効果：地域化とグローバル化の視点からみる地域振興</a><div><strong>許 晟源</strong> <br> 復旦大学・第6回日中若手研究者フォーラム・大学院生ワークショップ 2025年10月26日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618958">「場」の意味の転換と涵養：NPOの意義を再考する</a><div>岡田 彩, 周 玉琴, <strong>許 晟源</strong>, 海日瀚, 陳 秋伊, 岩佐 優稀子, Elaine XU <br> 日本NPO学会第27回研究大会 2025年6月14日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55619085">Youth donations during the COVID-19 pandemic: Through the lens of “vocabularies of motive”</a><div><strong>Shengyuan Xu</strong> (<strong>許 晟源</strong>), Aya Okada (岡田 彩) <br> 13th International Conference of the International Society for Third Sector Research (ISTR) Asia-Pacific Regional Conference 2025年4月24日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55618992">What is donation? Exploring the intersection of personal action and social context from the perspective of youth</a><div><strong>Shengyuan Xu</strong> <br> ISTR Asia-Pacific Regional PhD Seminar 2025年4月22日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55619122">Why did the youth donate to causes related to COVID-19?</a><div><strong>Shengyuan Xu</strong> <br> 16th International Conference of the International Society for Third Sector Research (ISTR) 2024年7月18日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55619142">コロナ禍でなぜ若者は寄付をしたのか</a><div><strong>許 晟源</strong> <br> 日本NPO学会第26回研究大会 2024年6月15日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55619181">グローバルヘルスリテラシー研究のダイナミックな動向</a><div>斉 少傑, 花 逢瑞, <strong>許 晟源</strong>, 劉 峰 <br> 日本社会福祉学会第69回秋季大会 2021年9月12日</div></article>
+<article><a href="https://researchmap.jp/xushengyuan/presentations/55619247">改革開放40周年における農村留守児童に関する政策と法規に関する研究</a><div>花 逢瑞, <strong>許 晟源</strong> <br> 中国社会学会社会福祉研究委員会第10回年次大会 2018年10月13日</div></article></details>
+<h2 id="teaching">
+<span lang="ja">授業経験</span>
+<span lang="en">Teaching Experience</span>
+<span lang="zh">教学经历</span></h2>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">経営組織論演習</span>
+<span lang="en">Seminar in Organizational Management</span>
+<span lang="zh">经营组织论研讨课</span></h3><div class="course-date"><span lang="ja">2026年12月21日</span>
+<span lang="en">December 21, 2026</span>
+<span lang="zh">2026年12月21日</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学大学院経済学研究科</span>
+<span lang="en">Tohoku University, Graduate School of Economics and Management</span>
+<span lang="zh">东北大学大学院经济学研究科</span></p>
+<p class="course-level"><span lang="ja">修士課程・日本語</span>
+<span lang="en">Graduate (Master’s) · Japanese</span>
+<span lang="zh">硕士研究生课程 · 日语授课</span></p>
+<p class="course-role"><span lang="ja">代講担当（1コマ）</span>
+<span lang="en">Invited Substitute Instructor (One Session)</span>
+<span lang="zh">受邀代课讲师（一次课程）</span></p>
+<p class="course-description"><span lang="ja">経営組織論の主要理論と研究動向を学ぶ大学院演習科目。組織行動、人的資源管理、組織文化、組織変革、ダイバーシティ・マネジメントなどを対象に、研究発表と討論を通じて理論的理解と研究能力を深める。2026年12月21日、担当教員の依頼を受け、1コマの代講を担当した。修士課程の大学院生5名による研究発表に講評・助言を行い、テーマは女性管理職の昇進と組織的公正、経営戦略と人事戦略の整合性、従業員の定着意向と組織社会化、顧客の無礼な言動と従業員感情・組織行動、時間外のICT利用と心理的ストレス・知識隠蔽であった。組織社会学、組織行動論、人材マネジメントの視点から、研究課題、理論的枠組み、仮説モデル、定量的・定性的研究設計、変数の操作化、因果メカニズム、経験的資料と理論的解釈の関係を検討し、理論的意義と研究の発展方向について助言した。修士論文の正式な指導ではなく、研究発表への講評・助言を担当した。</span>
+<span lang="en">This graduate seminar introduces major theories and research developments in organizational management, including organizational behavior, human resource management, organizational culture, organizational change, and diversity management. Presentations and discussion deepen theoretical understanding and research skills. At the course instructor’s invitation, one substitute session was conducted on December 21, 2026. Academic feedback was provided on research presentations by five master’s students. Topics included women’s promotion to management and organizational fairness; alignment between business and human resource strategies; employee retention and organizational socialization; customer incivility, employee emotions, and organizational behavior; and after-hours ICT use, psychological stress, and knowledge hiding. Drawing on organizational sociology, organizational behavior, and human resource management, feedback addressed research questions, theoretical frameworks, hypothesis models, quantitative and qualitative research designs, operationalization of variables, causal mechanisms, and the relation between empirical material and theoretical interpretation. The session focused on academic feedback and advice on research presentations, rather than formal supervision of master’s theses.</span>
+<span lang="zh">本课程为经营组织论研究生研讨课，介绍经营组织领域的主要理论与研究动向，涉及组织行为、人力资源管理、组织文化、组织变革和多样性管理等主题，通过研究发表与讨论深化理论理解和研究能力。本人应任课教师邀请，于2026年12月21日承担一次代讲，对5名硕士生的研究发表进行学术点评与助言。研究主题包括女性管理职晋升与组织公平、经营战略与人事战略的协同性、员工留任意愿与组织社会化、顾客失礼行为与员工情绪及组织行为、下班后使用信息通信技术与心理压力及知识隐匿。点评结合组织社会学、组织行为学和人力资源管理视角，涉及研究问题、理论框架、假设模型、量化与质性研究设计、变量操作化、因果机制，以及经验材料与理论解释之间的关系，并讨论研究的理论意义和后续发展方向。此次工作是对研究发表进行点评与助言，不属于硕士论文的正式指导。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">Business Management</span>
+<span lang="en">Business Management</span>
+<span lang="zh">企业经营管理</span></h3><div class="course-date"><span lang="ja">2026年12月21日</span>
+<span lang="en">December 21, 2026</span>
+<span lang="zh">2026年12月21日</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学</span>
+<span lang="en">Tohoku University</span>
+<span lang="zh">东北大学</span></p>
+<p class="course-level"><span lang="ja">学部・英語</span>
+<span lang="en">Undergraduate · English</span>
+<span lang="zh">本科课程 · 英语授课</span></p>
+<p class="course-role"><span lang="ja">代講担当（1コマ）</span>
+<span lang="en">Invited Substitute Instructor (One Session)</span>
+<span lang="zh">受邀英语课程代课讲师（一次课程）</span></p>
+<p class="course-description"><span lang="ja">経営戦略、組織構造、人的資源管理、マーケティング、企業の社会的責任（CSR）など、経営学の基礎理論と実践的応用を学ぶ学部生向け英語科目。企業ケーススタディと討論を通じて、現実の経営課題を分析し、意思決定する力を養う。担当教員の依頼を受け、2026年12月21日に英語で1コマの代講を担当し、NVIDIAとSonyのケース発表に講評・助言を行った。NVIDIAのケースでは、企業の発展、ファブレス型ビジネスモデル、技術・ソフトウェアのエコシステム、マーケティング戦略、企業買収、競争優位の長期的な持続可能性を扱った。Sonyのケースでは、CSR、データセキュリティと労働者の権利をめぐる危機への対応、企業評判、ステークホルダーの信頼、組織の正統性、CSRと長期経営戦略の関係を検討した。社会学と経営学の視点から、企業の戦略的意思決定、組織間関係、ステークホルダー、より広い社会環境について議論した。</span>
+<span lang="en">This undergraduate course introduces fundamental theories and practical applications of business management, including business strategy, organizational structure, human resource management, marketing, and corporate social responsibility (CSR). Case studies and discussion develop students’ analytical and managerial decision-making skills. At the course instructor’s invitation, one English-language substitute session was conducted on December 21, 2026, with feedback and discussion on student case presentations about NVIDIA and Sony. The NVIDIA case addressed the company’s development, its fabless business model, technology and software ecosystem, marketing strategy, acquisitions, and the long-term sustainability of competitive advantage. The Sony case examined CSR, responses to crises involving data security and labor rights, corporate reputation, stakeholder trust, organizational legitimacy, and the relationship between CSR and long-term business strategy. Sociological and management perspectives informed discussion of corporate strategic decisions, interorganizational relationships, stakeholders, and the broader social environment.</span>
+<span lang="zh">本课程面向本科生，以英语介绍经营管理的基础理论与实践应用，涵盖经营战略、组织结构、人力资源管理、市场营销和企业社会责任（CSR），并通过企业案例与讨论培养分析现实经营问题和进行管理决策的能力。本人应任课教师邀请，于2026年12月21日承担一次英语课程代讲，对学生报告的NVIDIA和Sony案例进行点评与讨论。NVIDIA案例涉及企业发展历程、无晶圆厂商业模式、技术与软件生态、市场营销战略、企业收购及竞争优势的长期可持续性。Sony案例涉及CSR、数据安全和劳动权利相关危机的应对、企业声誉、利益相关者信任、组织合法性，以及CSR与长期经营战略的关系。授课结合社会学与经营学视角，讨论企业战略决策、组织间关系、利益相关者及企业所处的广泛社会环境。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">市民社会論</span>
+<span lang="en">Civil Society</span>
+<span lang="zh">市民社会论</span></h3><div class="course-date"><span lang="ja">2026年10月8日</span>
+<span lang="en">October 8, 2026</span>
+<span lang="zh">2026年10月8日</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学大学院情報科学研究科</span>
+<span lang="en">Tohoku University, Graduate School of Information Sciences</span>
+<span lang="zh">东北大学大学院信息科学研究科</span></p>
+<p class="course-level"><span lang="ja">大学院・日本語</span>
+<span lang="en">Graduate · Japanese</span>
+<span lang="zh">研究生课程 · 日语授课</span></p>
+<p class="course-role"><span lang="ja">英語による代講担当（1コマ）</span>
+<span lang="en">Invited Lecturer (One Session)</span>
+<span lang="zh">受邀授课讲师（一次课程）</span></p>
+<p class="course-description"><span lang="ja">市民社会の意義と限界を国内外の研究文献から理論的・実証的に検討する大学院科目。2026年度は寄付を中心テーマとし、寄付行為を説明する「動機のボキャブラリー」に着目して、解釈主義的アプローチの可能性と限界を考察する。2026年10月8日の第2回授業を1コマ担当し、授業設計と内容の検討に参画した。日本および国際的な寄付研究の主な展開、寄付と市民社会をめぐる研究課題と社会的背景について、独自に作成した日本語の講義資料を用いて講義した。文献レビュー、研究課題の設定、データの選択、質的・量的研究方法、研究設計を扱い、経験的事実と理論的解釈を区別し、研究方法と証拠、結論を批判的に検討することを重視した。</span>
+<span lang="en">This graduate course examines the significance and limits of civil society through domestic and international theoretical and empirical research. In 2026, it focused on charitable giving and the “vocabularies of motive” people use to explain giving, considering the possibilities and limitations of interpretive approaches. The invited lecturer delivered the second class session on October 8, 2026, contributed to course planning and discussion of teaching content, and independently prepared lecture materials in Japanese. The session covered major developments in Japanese and international research on charitable giving, the relationship between charitable giving and civil society, key research questions and their social contexts, literature review, research question development, data selection, qualitative and quantitative methods, and research design. Particular emphasis was placed on distinguishing empirical evidence from theoretical interpretation and critically examining research methods, evidence, and conclusions.</span>
+<span lang="zh">本课程通过国内外研究文献，从理论与实证层面探讨市民社会的意义与局限。2026年度课程以捐赠为主题，关注人们解释捐赠行为时使用的“动机词汇”，并讨论解释主义研究方法的可能性与局限。本人于2026年10月8日承担第二次课程的一次授课，参与课程设计与教学内容讨论，并独立制作日语讲义。授课介绍日本及国际捐赠研究的主要发展、捐赠与市民社会、研究问题及其社会背景，并讲解文献综述、研究问题设定、数据选择、质性与量化研究方法及研究设计。课程强调区分经验事实与理论解释，对研究方法、经验证据和研究结论进行批判性理解。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">人文情報科学概論</span>
+<span lang="en">Introduction to Humanities Informatics</span>
+<span lang="zh">人文信息科学概论</span></h3><div class="course-date"><span lang="ja">2025年4月～9月、2026年4月～9月</span>
+<span lang="en">April–September 2025 and April–September 2026</span>
+<span lang="zh">2025年4月至9月、2026年4月至9月</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学大学院情報科学研究科</span>
+<span lang="en">Tohoku University, Graduate School of Information Sciences</span>
+<span lang="zh">东北大学大学院信息科学研究科</span></p>
+<p class="course-level"><span lang="ja">大学院科目</span>
+<span lang="en">Graduate course</span>
+<span lang="zh">研究生课程</span></p>
+<p class="course-role"><span lang="ja">ティーチング・アシスタント（TA）</span>
+<span lang="en">Teaching Assistant (TA)</span>
+<span lang="zh">助教（TA）</span></p>
+<p class="course-description"><span lang="ja">2025年度と2026年度の2年間、対面・オンライン・録画を組み合わせた授業の運営を支援した。教材の管理、学生からの質問への対応、課題の整理、出席管理、オンライン授業の運営補助を行い、担当教員による学生評価と成績の整理を支援した。</span>
+<span lang="en">Teaching support was provided in both 2025 and 2026 for a course combining in-person, online, and recorded instruction. Responsibilities included managing teaching materials, responding to student questions, organizing assignments, tracking attendance, supporting online course operations, and assisting the instructor with the organization of student evaluations and grades.</span>
+<span lang="zh">2025和2026两个年度担任课程助教，支持线下、在线与录播相结合的教学。工作包括教学材料管理、回应学生提问、整理作业、出勤管理、协助线上课程运行，以及协助任课教师整理学生评价与成绩。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">フィールドワーク論</span>
+<span lang="en">Fieldwork Methods</span>
+<span lang="zh">田野调查方法论</span></h3><div class="course-date"><span lang="ja">2025年4月～9月</span>
+<span lang="en">April–September 2025</span>
+<span lang="zh">2025年4月至9月</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学大学院情報科学研究科</span>
+<span lang="en">Tohoku University, Graduate School of Information Sciences</span>
+<span lang="zh">东北大学大学院信息科学研究科</span></p>
+<p class="course-level"><span lang="ja">大学院科目</span>
+<span lang="en">Graduate course</span>
+<span lang="zh">研究生课程</span></p>
+<p class="course-role"><span lang="ja">ティーチング・アシスタント（TA）</span>
+<span lang="en">Teaching Assistant (TA)</span>
+<span lang="zh">助教（TA）</span></p>
+<p class="course-description"><span lang="ja">社会調査法の授業を支援し、教材管理と学生からの質問への対応を行った。担当教員と授業内容や進行について検討し、インタビュー、参与観察、地域でのフィールドワークの経験を社会調査法教育に結びつけた。</span>
+<span lang="en">Supported a graduate course in social research methods by managing teaching materials and responding to student questions. Course content and teaching arrangements were discussed with the instructor. Experience with interviews, participant observation, and community fieldwork informed support for social research methods education.</span>
+<span lang="zh">参与社会调查方法课程的教学支持与课程内容讨论，负责教材管理和学生提问支持，并与任课教师共同讨论课程内容及教学安排。结合访谈、参与观察和社区田野调查经验，参与社会调查方法教育。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">フィールドワーク実習</span>
+<span lang="en">Fieldwork Practicum</span>
+<span lang="zh">田野调查实习</span></h3><div class="course-date"><span lang="ja">2024年10月～2025年3月</span>
+<span lang="en">October 2024–March 2025</span>
+<span lang="zh">2024年10月至2025年3月</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学大学院情報科学研究科</span>
+<span lang="en">Tohoku University, Graduate School of Information Sciences</span>
+<span lang="zh">东北大学大学院信息科学研究科</span></p>
+<p class="course-level"><span lang="ja">大学院科目</span>
+<span lang="en">Graduate course</span>
+<span lang="zh">研究生课程</span></p>
+<p class="course-role"><span lang="ja">教育・研究支援</span>
+<span lang="en">Educational and Research Support</span>
+<span lang="zh">教学与研究支援</span></p>
+<p class="course-description"><span lang="ja">教育支援活動の一環として、東北大学とオーストラリア・ニューカッスル大学によるNPO国際共同研究に参加した。日本側の研究活動を調整し、大学院生とオーストラリアの研究者と協働して、フィールドワーク、資料整理・分析、学会発表、論文執筆に取り組んだ。研究内容と成果の詳細はフィールドワーク欄に記載。</span>
+<span lang="en">As part of educational support, participated in collaborative NPO research between Tohoku University and the University of Newcastle, Australia. Coordinated research activities on the Japanese side and worked with graduate students and Australian researchers on fieldwork, data organization and analysis, conference presentations, and manuscript preparation. Further project details are provided in the fieldwork section.</span>
+<span lang="zh">作为课程支援活动的一部分，参与东北大学与澳大利亚纽卡斯尔大学的NPO国际合作研究，负责协调日方研究活动，并与研究生及澳大利亚研究人员合作参与田野调查、资料整理与分析、学会发表和论文写作。研究内容与成果详见田野调查栏目。</span></p>
+</article>
+<article class="teaching-course">
+<div class="course-heading"><h3 class="course-title"><span lang="ja">全学教育科目「社会学」</span>
+<span lang="en">Introduction to Sociology</span>
+<span lang="zh">全校通识课程「社会学」</span></h3><div class="course-date"><span lang="ja">2023年度・2024年度・2025年度</span>
+<span lang="en">Academic years 2023, 2024, and 2025</span>
+<span lang="zh">2023、2024、2025学年度</span></div></div>
+<p class="course-institution"><span lang="ja">東北大学</span>
+<span lang="en">Tohoku University</span>
+<span lang="zh">东北大学</span></p>
+<p class="course-level"><span lang="ja">学部生向け全学教育科目</span>
+<span lang="en">University-wide undergraduate course</span>
+<span lang="zh">本科生全校通识课程</span></p>
+<p class="course-role"><span lang="ja">ティーチング・アシスタント（TA）</span>
+<span lang="en">Teaching Assistant (TA)</span>
+<span lang="zh">助教（TA）</span></p>
+<p class="course-description"><span lang="ja">2023年度から2025年度まで、全学教育科目「社会学」の授業を支援した。2023年度はオンライン授業の運営、出席管理、ポスター発表の準備、成績入力を担当した。2024年度と2025年度は対面授業を支援し、2024年度はポスター発表会場の設営と運営にも参加した。</span>
+<span lang="en">Provided teaching support for a university-wide sociology course in academic years 2023, 2024, and 2025. In 2023, responsibilities included online course operations, attendance management, poster presentation preparation, and grade entry. In 2024 and 2025, support was provided for in-person classes; in 2024, assistance also included setting up and running the poster presentation venue.</span>
+<span lang="zh">2023至2025学年度连续担任东北大学全校社会学课程助教。2023年度负责在线课程运行、出勤管理、海报发表准备和成绩录入。2024及2025年度参与线下课程支持；2024年度还参与海报发表会场布置与活动运行。</span></p>
+</article>
+<h2 id="funding">
+<span lang="ja">研究課題・助成</span>
+<span lang="en">Projects and funding</span>
+<span lang="zh">研究项目与资助</span></h2>
+<div class="row"><small>2026.04 – 2027.09</small><div>
+<span lang="ja"><a href="https://researchmap.jp/xushengyuan/research_projects/55620019">寄付とは何か：若者の視点から考える個人的行為と社会的影響の交差</a><br><small>東北大学 東北大学高等大学院LEAPプログラム（AGS LEAP） 博士課程学生総合支援 </small></span>
+<span lang="en"><a href="https://researchmap.jp/xushengyuan/research_projects/55620019">Youth giving and the intersection of personal action and social influence<br><small>Tohoku University · Advanced Graduate School LEAP Program (AGS LEAP) · Comprehensive Support for Doctoral Students</small></a></span>
+<span lang="zh"><a href="https://researchmap.jp/xushengyuan/research_projects/55620019">青年捐赠与社会影响：个人行动与社会影响的交汇<br><small>东北大学 · 高等研究院 LEAP 项目（AGS LEAP）博士生综合支持</small></a></span></div></div>
+<div class="row"><small>2025.04 – 2027.09</small><div>
+<span lang="ja"><a href="https://researchmap.jp/xushengyuan/research_projects/55619907">寄付とは何か:若者の視点から考える個人と社会の交差</a><br><small>東北大学 東北大学基金 令和7年度 遺贈を活用した若手研究者支援策 </small></span>
+<span lang="en"><a href="https://researchmap.jp/xushengyuan/research_projects/55619907">Youth giving and the intersection of individuals and society<br><small>Tohoku University Fund · FY2025 Bequest-Based Support for Early-Career Researchers</small></a></span>
+<span lang="zh"><a href="https://researchmap.jp/xushengyuan/research_projects/55619907">捐赠与社会：个人与社会的交汇<br><small>东北大学基金 · 令和7年度遗赠支持青年研究者项目</small></a></span></div></div>
+<div class="row"><small>2026.04 – 2027.03</small><div>
+<span lang="ja"><a href="https://researchmap.jp/xushengyuan/research_projects/55620183">認知機能障害とウェルビーイングに関する研究</a><br><small>東北大学 2026年度オープンアクセス推進のためのAPC支援事業 ハイインパクトジャーナル投稿支援プログラム</small></span>
+<span lang="en"><a href="https://researchmap.jp/xushengyuan/research_projects/55620183">Research on cognitive impairment and well-being</a><br><small>Tohoku University · FY2026 Open Access APC Support · High Impact Journal Submission Support Program</small></span>
+<span lang="zh"><a href="https://researchmap.jp/xushengyuan/research_projects/55620183">认知功能障碍与福祉研究</a><br><small>东北大学 · 2026年度开放获取论文处理费（APC）支持 · 高影响力期刊投稿支持项目</small></span></div></div>
+<div class="row"><small>2026.04 – 2027.03</small><div>
+<span lang="ja"><a href="https://researchmap.jp/xushengyuan/research_projects/55620081">非営利組織のイノベーションに対する政府助成金と民間寄付の影響</a><br><small>東北大学 公募型研究費支援 学内公募型研究費支援 </small></span>
+<span lang="en"><a href="https://researchmap.jp/xushengyuan/research_projects/55620081">The effects of public grants and private donations on nonprofit innovation<br><small>Tohoku University · Internal Competitive Research Funding</small></a></span>
+<span lang="zh"><a href="https://researchmap.jp/xushengyuan/research_projects/55620081">政府资助与私人捐赠对非营利组织创新的影响<br><small>东北大学 · 校内公募研究经费</small></a></span></div></div>
+<div class="row"><small>2025.04 – 2026.03</small><div>
+<span lang="ja"><a href="https://researchmap.jp/xushengyuan/research_projects/55620076">寄付動機研究の変遷に関する計量書誌学的分析</a><br><small>東北大学 国際会議研究発表経費支援 国際会議研究発表経費支援 </small></span>
+<span lang="en"><a href="https://researchmap.jp/xushengyuan/research_projects/55620076">A bibliometric analysis of changes in research on motives for giving<br><small>Tohoku University · International Conference Presentation Support</small></a></span>
+<span lang="zh"><a href="https://researchmap.jp/xushengyuan/research_projects/55620076">捐赠动机研究变迁的文献计量分析<br><small>东北大学 · 国际会议研究发表经费支持</small></a></span></div></div>
+<div class="row"><small>2025.04 – 2026.03</small><div>
+<span lang="ja"><a href="https://researchmap.jp/xushengyuan/research_projects/55620013">寄付とは何か：若者の視点から考える個人的行為と社会的影響の交差</a><br><small>東北大学 高等大学院国際卓越研究者育成支援プログラム（AGS RISE Program） 博士後期課程学生研究支援 </small></span>
+<span lang="en"><a href="https://researchmap.jp/xushengyuan/research_projects/55620013">Youth giving and the intersection of personal action and social influence<br><small>Tohoku University · AGS RISE Program · Doctoral Research Support</small></a></span>
+<span lang="zh"><a href="https://researchmap.jp/xushengyuan/research_projects/55620013">青年捐赠与社会影响：个人行动与社会影响的交汇<br><small>东北大学 · AGS RISE 项目 · 博士后期课程学生研究支持</small></a></span></div></div>
+<div class="row"><small>2024.10 – 2025.03</small><div>
+<span lang="ja"><a href="https://researchmap.jp/xushengyuan/research_projects/55619990">寄付とは何か：若者の視点から考える個人的行為と社会的影響の交差</a><br><small>国立研究開発法人科学技術振興機構（JST） 次世代研究者挑戦的研究プログラム（SPRING） 高等大学院博士後期課程学生挑戦的研究支援プロジェクト </small></span>
+<span lang="en"><a href="https://researchmap.jp/xushengyuan/research_projects/55619990">Youth giving and the intersection of personal action and social influence<br><small>JST · SPRING Program · Support Project for Doctoral Students</small></a></span>
+<span lang="zh"><a href="https://researchmap.jp/xushengyuan/research_projects/55619990">青年捐赠与社会影响：个人行动与社会影响的交汇<br><small>日本科学技术振兴机构（JST）· SPRING 项目 · 博士生挑战性研究支持</small></a></span></div></div>
+<div class="row"><small>2024.04 – 2025.03</small><div>
+<span lang="ja"><a href="https://researchmap.jp/xushengyuan/research_projects/55620049">コロナ禍における日本の若者の寄付行動に関する研究</a><br><small>日本NPO学会 若手研究者への国際学会参加支援助成金 国際学会参加助成 </small></span>
+<span lang="en"><a href="https://researchmap.jp/xushengyuan/research_projects/55620049">Research on charitable giving by young people in Japan during COVID-19<br><small>Japan NPO Research Association · International Conference Participation Grant for Early-Career Researchers</small></a></span>
+<span lang="zh"><a href="https://researchmap.jp/xushengyuan/research_projects/55620049">疫情期间日本青年捐赠行为研究<br><small>日本NPO学会 · 青年研究者国际会议参加支援助成</small></a></span></div></div>
+<h2 id="service"><span lang="ja">学術活動</span>
+<span lang="en">Academic service</span>
+<span lang="zh">学术服务</span></h2>
+<h3 class="service-sub"><span lang="ja">学会活動</span>
+<span lang="en">Professional associations</span>
+<span lang="zh">学会活动</span></h3>
+<div class="row"><small><span lang="ja">2025.08－現在</span>
+<span lang="en">2025.08-Now</span>
+<span lang="zh">2025.08至今</span></small><div>
+<span lang="ja">中国社会学会社会福祉研究委員会　青年理事</span>
+<span lang="en">Youth board member, Social Welfare Research Committee, Chinese Sociological Association</span>
+<span lang="zh">中国社会学会社会福利研究专业委员会青年理事</span></div></div>
+<h3 id="memberships" class="service-sub"><span lang="ja">所属学協会</span><span lang="en">Academic memberships</span><span lang="zh">学会会员</span></h3>
+<div class="row"><small><span lang="ja">2025.08－現在</span><span lang="en">2025.08-Now</span><span lang="zh">2025.08至今</span></small><div>
+<span lang="ja">Association for Research on Nonprofit Organizations and Voluntary Action（ARNOVA）</span>
+<span lang="en">Association for Research on Nonprofit Organizations and Voluntary Action (ARNOVA)</span>
+<span lang="zh">非营利组织与志愿行动研究协会（ARNOVA）</span></div></div>
+<div class="row"><small><span lang="ja">2023.10－現在</span><span lang="en">2023.10-Now</span><span lang="zh">2023.10至今</span></small><div>
+<span lang="ja">International Society for Third-Sector Research（ISTR）</span>
+<span lang="en">International Society for Third-Sector Research (ISTR)</span>
+<span lang="zh">国际第三部门研究学会（ISTR）</span></div></div>
+<div class="row"><small><span lang="ja">2023.05－現在</span><span lang="en">2023.05-Now</span><span lang="zh">2023.05至今</span></small><div>
+<span lang="ja">日本NPO学会</span><span lang="en">Japan NPO Research Association (JANPORA)</span><span lang="zh">日本NPO学会</span></div></div>
+<div class="row"><small><span lang="ja">2022.03－現在</span><span lang="en">2022.03-Now</span><span lang="zh">2022.03至今</span></small><div>
+<span lang="ja">日本社会関係学会</span><span lang="en">Japan Association of Social Relations</span><span lang="zh">日本社会关系学会</span></div></div>
+<h3 class="service-sub" id="seminars"><span lang="ja">学会主催の博士課程セミナー</span>
+<span lang="en">Doctoral seminars hosted by academic associations</span>
+<span lang="zh">学会博士生研讨会</span></h3>
+<div class="row"><small><span lang="ja">2026.07</span>
+<span lang="en">2026.07</span>
+<span lang="zh">2026.07</span></small><div>
+<span lang="ja">ISTR世界大会　第9回国際博士課程セミナー参加</span>
+<span lang="en">Participant, 9th ISTR International PhD Seminar, ISTR World Conference</span>
+<span lang="zh">参加 ISTR 世界大会第九届国际博士生研讨会</span></div></div>
+<div class="row"><small><span lang="ja">2025.11</span>
+<span lang="en">2025.11</span>
+<span lang="zh">2025.11</span></small><div>
+<span lang="ja">ARNOVA Doctoral Fellows Seminar 参加</span>
+<span lang="en">Participant, ARNOVA Doctoral Fellows Seminar</span>
+<span lang="zh">入选 ARNOVA 博士生研讨班</span></div></div>
+<div class="row"><small><span lang="ja">2025.04</span>
+<span lang="en">2025.04</span>
+<span lang="zh">2025.04</span></small><div>
+<span lang="ja">ISTRアジア太平洋地域大会　博士課程セミナー参加</span>
+<span lang="en">Participant, ISTR Asia-Pacific Regional PhD Seminar</span>
+<span lang="zh">参加 ISTR 亚太地区大会博士生研讨会</span></div></div>
+<h2 id="fieldwork"><span lang="ja">フィールドワーク・実践活動</span><span lang="en">Fieldwork &amp; Professional Practice</span><span lang="zh">田野调查与专业实践</span></h2>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">地域在住高齢者の認知健康プログラムの共同開発</span>
+<span lang="en">Collaborative Development of a Community-Based Cognitive Health Program for Older Adults</span>
+<span lang="zh">社区老年认知健康促进项目合作开发</span></h3>
+<p class="practice-date"><span lang="ja">2026年4月～現在</span>
+<span lang="en">April 2026–present</span>
+<span lang="zh">2026年4月至今</span></p>
+<p class="practice-place"><span lang="ja">中国・成都市｜協力機関：成都集思鳴智</span>
+<span lang="en">Chengdu, China · Partner: 成都集思鳴智</span>
+<span lang="zh">中国成都市｜合作方：成都集思鳴智</span></p>
+<p class="practice-role"><span lang="ja">企業との共同研究・実践開発</span>
+<span lang="en">Company collaboration · Research and practice development</span>
+<span lang="zh">企业合作 · 研究与实践共同开发</span></p>
+<p class="practice-description"><span lang="ja">脳・コンピュータ・インターフェース（BCI）およびヒューマン・コンピュータ・インタラクションに関わる企業と協力し、地域在住高齢者を対象とする認知健康の促進と非薬物的介入の可能性を探索している。認知機能評価、介入プログラムの設計、技術の応用、地域のサービス需要と地域福祉サービスとの接点を検討する共同開発段階にある。</span>
+<span lang="en">In collaboration with a company working in brain–computer interfaces and human–computer interaction, this ongoing project explores community-based cognitive health promotion and non-pharmacological support for older adults. The work considers cognitive assessment, intervention course design, technology applications, community service needs, and links with local welfare services. The project remains in collaborative development; no clinical validation or established intervention effects are claimed.</span>
+<span lang="zh">与涉及脑机接口和人机交互的企业合作，探索面向社区老年人的认知健康促进与非药物支持。工作内容包括认知功能评估、干预课程设计、技术应用、社区服务需求及其与社区福利服务的联系。目前处于合作开发与实践探索阶段，尚未宣称完成临床验证或取得确定的干预效果。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">日豪NPO国際共同研究</span>
+<span lang="en">Japan–Australia Collaborative NPO Research</span>
+<span lang="zh">日本与澳大利亚NPO国际合作研究</span></h3>
+<p class="practice-date"><span lang="ja">2024年10月～2025年3月</span>
+<span lang="en">October 2024–March 2025</span>
+<span lang="zh">2024年10月至2025年3月</span></p>
+<p class="practice-place"><span lang="ja">東北大学・オーストラリア・ニューカッスル大学</span>
+<span lang="en">Tohoku University · University of Newcastle, Australia</span>
+<span lang="zh">东北大学 · 澳大利亚纽卡斯尔大学</span></p>
+<p class="practice-role"><span lang="ja">日本側の研究活動調整・フィールドワーク・分析・発表・論文執筆に参加</span>
+<span lang="en">Coordinated research activities in Japan and contributed to fieldwork, analysis, presentations, and manuscript preparation</span>
+<span lang="zh">协调日方研究活动，参与田野调查、分析、发表与论文写作</span></p>
+<p class="practice-description"><span lang="ja">PlayparkやBeach CleanなどのNPO活動を事例に、活動の過程における空間、関係、意味の変化を検討した。参与観察と質的内容分析を用い、日本側の研究活動を調整し、大学院生およびオーストラリア側の研究者と協働した。成果は2026年3月刊行の『ノンプロフィット・レビュー(The Nonprofit Review)』25巻2号、137–148頁に掲載。論文は既存の業績欄に掲載している。</span>
+<span lang="en">The collaboration examined changes in space, relationships, and meaning through NPO activities such as Playpark and Beach Clean. Participant observation and qualitative content analysis were used. Research activities on the Japanese side were coordinated in collaboration with graduate students and Australian researchers. The findings appeared in The Nonprofit Review, 25(2), pp. 137–148, published in March 2026; the publication is already listed in the publications section.</span>
+<span lang="zh">以Playpark和Beach Clean等NPO活动为案例，运用参与观察与质性内容分析，考察活动过程中空间、关系与意义的变化。本人协调日方研究活动，并与研究生及澳大利亚研究人员合作。成果发表于2026年3月刊行的《The Nonprofit Review》25卷2号，第137–148页；论文已列入网站论文栏目。</span></p><p class="practice-publication"><span lang="ja">関連論文：</span><span lang="en">Related publication: </span><span lang="zh">相关论文：</span><a href="https://doi.org/10.11433/janpora.NPR-D-25-00010"><span lang="ja">「場」の可能性を創発するNPO──空間・関係・意味の再編に着目して</span>
+<span lang="en">Emerging the Potential of “Place”: Reorganization of Space, Relationships, and Meanings</span>
+<span lang="zh">非营利组织如何创造“场所”的可能性</span></a></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">東京都内・仙台市内のNPOフィールドワーク</span>
+<span lang="en">NPO Fieldwork in Tokyo and Sendai</span>
+<span lang="zh">东京与仙台NPO田野调查</span></h3>
+<p class="practice-date"><span lang="ja">2023年～現在</span>
+<span lang="en">2023–present</span>
+<span lang="zh">2023年至今</span></p>
+<p class="practice-place"><span lang="ja">東京都・宮城県仙台市</span>
+<span lang="en">Tokyo and Sendai, Japan</span>
+<span lang="zh">日本东京、仙台</span></p>
+<p class="practice-role"><span lang="ja">NPO活動への参加・聞き取り・参与観察</span>
+<span lang="en">Participation in NPO activities, interviews, and participant observation</span>
+<span lang="zh">参与NPO活动、访谈与参与观察</span></p>
+<p class="practice-description"><span lang="ja">コミュニティ形成、子ども支援、障害者支援、NPO中間支援組織などの分野で継続的にフィールドワークを行っている。聞き取り、参与観察、NPO活動への参加を通じて、活動、社会参加の機会、地域資源、組織間協力の関係を検討する。</span>
+<span lang="en">Ongoing fieldwork in Tokyo and Sendai examines community development, support for children, support for people with disabilities, and intermediary organizations serving NPOs. Interviews, participant observation, and participation in NPO activities are used to explore organizational activities, opportunities for social participation, local resources, and interorganizational collaboration.</span>
+<span lang="zh">持续开展有关社区发展、儿童支持、残障者支持和NPO中间支援组织的田野调查。通过访谈、参与观察和参与NPO活动，关注NPO活动、社会参与机会、地域资源及组织合作关系。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">仙台市都市近郊農村のフィールドワーク</span>
+<span lang="en">Rural Community Fieldwork in the Sendai Suburbs</span>
+<span lang="zh">仙台城市近郊农村田野调查</span></h3>
+<p class="practice-date"><span lang="ja">2022年～現在</span>
+<span lang="en">2022–present</span>
+<span lang="zh">2022年至今</span></p>
+<p class="practice-place"><span lang="ja">宮城県仙台市青葉区芋沢地区および周辺農村</span>
+<span lang="en">Imozawa area, Aoba Ward, Sendai, and surrounding rural communities</span>
+<span lang="zh">宫城县仙台市青叶区芋泽地区及周边农村</span></p>
+<p class="practice-role"><span lang="ja">農村社会・農業プロジェクト・地域振興に関する継続的調査</span>
+<span lang="en">Ongoing research on rural society, agricultural projects, and community development</span>
+<span lang="zh">持续开展农村社会、农业项目与社区发展的田野调查</span></p>
+<p class="practice-description"><span lang="ja">稲作や農業プロジェクト、コミュニティ形成、地域振興をめぐるフィールドワークを行っている。農業活動、地域資源、住民間の協力、都市と農村の関係、農村社会の持続的な発展に注目する。</span>
+<span lang="en">Fieldwork examines rural society, rice cultivation, agricultural projects, community development, and regional revitalization in the Imozawa area and nearby rural communities. The research focuses on agricultural activity, local resources, resident collaboration, urban–rural relations, and the sustainability of rural communities.</span>
+<span lang="zh">在仙台市青叶区芋泽地区及周边农村开展与农村社会、农业项目、稻作、社区发展和地域振兴有关的田野调查，关注农业活动、地域资源、居民合作、城乡关系及农村社会的持续发展。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">成都における地域福祉と高齢者支援</span>
+<span lang="en">Community Welfare and Older Adult Support in Chengdu</span>
+<span lang="zh">成都社区福利与老年支持研究</span></h3>
+<p class="practice-date"><span lang="ja">地域との接点：2020年～｜継続的な研究・実践：2023年～現在</span>
+<span lang="en">Community engagement since 2020 · Sustained research and practice since 2023</span>
+<span lang="zh">社区接触：2020年起｜持续研究与实践：2023年至今</span></p>
+<p class="practice-place"><span lang="ja">中国・成都市（清波社区など）</span>
+<span lang="en">Chengdu, China, including Qingbo Community</span>
+<span lang="zh">中国成都市</span></p>
+<p class="practice-role"><span lang="ja">地域での接触・参加を通じた研究と実践</span>
+<span lang="en">Research and practice through ongoing community engagement</span>
+<span lang="zh">通过社区接触与参与开展研究和实践</span></p>
+<p class="practice-description"><span lang="ja">2020年に地域との接点を持ち、2023年から継続的な研究・実践を行っている。地域の高齢化、高齢者の認知健康、地域福祉サービス、社会参加、支援資源に注目し、地域組織、住民の生活、社会福祉サービスの関係を地域への参加と実地接触を通じて検討する。</span>
+<span lang="en">Initial community engagement began in 2020, followed by sustained research and practice from 2023 onward. The work focuses on population aging, cognitive health among older adults, community welfare services, social participation, and support resources. Community engagement and field contact inform the study of relationships among local organizations, residents’ lives, and social welfare services.</span>
+<span lang="zh">2020年开始接触当地社区，2023年起持续开展研究与实践。关注社区老龄化、老年认知健康、社区福利服务、社会参与和支持资源，并通过社区参与和实地接触研究社区组织、居民生活与社会福利服务之间的关系。</span></p></article>
+<h2 id="community"><span lang="ja">地域・社会活動</span><span lang="en">Community Engagement &amp; Knowledge Sharing</span><span lang="zh">社区参与与知识传播</span></h2>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">仙台サポーター</span>
+<span lang="en">Sendai Supporter</span>
+<span lang="zh">仙台支持者</span></h3>
+<p class="practice-date"><span lang="ja">2025年4月～現在</span>
+<span lang="en">April 2025–present</span>
+<span lang="zh">2025年4月至今</span></p>
+<p class="practice-place"><span lang="ja">日本・仙台市｜仙台観光国際協会</span>
+<span lang="en">Sendai, Japan · Sendai Tourism, Convention and International Association</span>
+<span lang="zh">日本仙台市 · 仙台观光国际协会</span></p>
+<p class="practice-role"><span lang="ja">地域活動・国際交流・異文化交流への参加</span>
+<span lang="en">Participation in community activities and intercultural exchange</span>
+<span lang="zh">参与社区活动、国际交流与跨文化交流</span></p>
+<p class="practice-description"><span lang="ja">仙台観光国際協会の仙台サポーターとして、地域活動、国際交流、異文化交流に参加し、地域住民、留学生、多様な文化的背景を持つ人々との協働経験を重ねている。</span>
+<span lang="en">As a Sendai Supporter with the Sendai Tourism, Convention and International Association, participates in community activities, international exchange, and intercultural exchange with local residents, international students, and people from diverse cultural backgrounds.</span>
+<span lang="zh">作为仙台观光国际协会的仙台支持者，参与社区活动、国际交流和跨文化交流，积累与当地居民、留学生及不同文化背景群体合作的经验。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">せんだい留学生交流委員</span>
+<span lang="en">International Student Exchange Committee, Sendai</span>
+<span lang="zh">仙台留学生交流委员</span></h3>
+<p class="practice-date"><span lang="ja">2023年4月～2025年3月</span>
+<span lang="en">April 2023–March 2025</span>
+<span lang="zh">2023年4月至2025年3月</span></p>
+<p class="practice-place"><span lang="ja">仙台観光国際協会・仙台市</span>
+<span lang="en">Sendai Tourism, Convention and International Association · Sendai</span>
+<span lang="zh">仙台观光国际协会 · 仙台市</span></p>
+<p class="practice-role"><span lang="ja">国際学生と地域住民の交流活動を支援</span>
+<span lang="en">Supported exchange between international students and local residents</span>
+<span lang="zh">支持国际学生与当地居民交流</span></p>
+<p class="practice-description"><span lang="ja">仙台観光国際協会のせんだい留学生交流委員として、留学生と地域住民の交流活動に参加し、多文化交流と地域参加を支援した。</span>
+<span lang="en">As a member of the Sendai International Student Exchange Committee, supported activities connecting international students with local residents and contributing to intercultural exchange and community participation.</span>
+<span lang="zh">担任仙台留学生交流委员，参与国际学生与当地居民之间的交流活动，支持多元文化交流与社区参与。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">災害時言語ボランティア</span>
+<span lang="en">Disaster Language Volunteer</span>
+<span lang="zh">灾害应急语言志愿者</span></h3>
+<p class="practice-date"><span lang="ja">2023年5月～現在</span>
+<span lang="en">May 2023–present</span>
+<span lang="zh">2023年5月至今</span></p>
+<p class="practice-place"><span lang="ja">仙台市</span>
+<span lang="en">City of Sendai</span>
+<span lang="zh">仙台市</span></p>
+<p class="practice-role"><span lang="ja">防災活動・外国人住民への情報支援・多言語交流</span>
+<span lang="en">Disaster preparedness, information support for foreign residents, and multilingual exchange</span>
+<span lang="zh">参与防灾活动、支持外国居民获取信息并开展多语言交流</span></p>
+<p class="practice-description"><span lang="ja">防災活動や外国人住民への情報支援、多言語での交流に参加し、災害時の情報伝達と地域の相互支援に関心を持って活動している。</span>
+<span lang="en">Participates in disaster preparedness activities, information support for foreign residents, and multilingual exchange, with a focus on disaster communication and mutual support in the community.</span>
+<span lang="zh">参与防灾活动、外国居民信息支持和多语言交流，关注灾害信息传播与社区互助。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">地域づくり・市民参加</span>
+<span lang="en">Community Development and Civic Participation</span>
+<span lang="zh">社区发展与公民参与</span></h3>
+<p class="practice-date"><span lang="ja">2023年～現在</span>
+<span lang="en">2023–present</span>
+<span lang="zh">2023年至今</span></p>
+<p class="practice-place"><span lang="ja">仙台市および周辺地域</span>
+<span lang="en">Sendai and surrounding communities</span>
+<span lang="zh">仙台及周边地区</span></p>
+<p class="practice-role"><span lang="ja">地域活動・防災・市民活動・ボランティア・国際交流・地域ラジオへの継続的な参加</span>
+<span lang="en">Ongoing participation in community development, disaster preparedness, civic activities, volunteering, international exchange, and local radio</span>
+<span lang="zh">持续参与社区建设、防灾、市民活动、志愿服务、国际交流和地方广播</span></p>
+<p class="practice-description"><span lang="ja">地域づくり、防災、市民活動、ボランティア、国際交流、地域ラジオに関わる活動に継続的に参加している。地域社会における人々の関係、住民参加、組織間協力に関心を持つ。</span>
+<span lang="en">Ongoing participation in community development, disaster preparedness, civic activities, volunteering, international exchange, and local radio in Sendai and surrounding areas. The experience informs an interest in social relationships, resident participation, and organizational collaboration in local communities.</span>
+<span lang="zh">持续参与仙台及周边地区的社区建设、防灾、市民活动、志愿服务、国际交流和地方广播活动，关注地域社会中的社会关系、居民参与与组织合作。</span></p></article>
+<article class="practice-card">
+<h3 class="practice-title"><span lang="ja">知齢研学社</span>
+<span lang="en">Public Communication on Cognitive Health and Aging</span>
+<span lang="zh">知龄研学社：认知健康与老龄研究传播</span></h3>
+<p class="practice-date"><span lang="ja">2026年～現在</span>
+<span lang="en">Currently active</span>
+<span lang="zh">持续运营</span></p>
+<p class="practice-place"><span lang="ja">中国・WeChat公式アカウント</span>
+<span lang="en">China · WeChat Official Account</span>
+<span lang="zh">中国 · 微信公众号</span></p>
+<p class="practice-role"><span lang="ja">研究知見の社会発信を企画・運営</span>
+<span lang="en">Founded and operates a public scholarship platform</span>
+<span lang="zh">创立并运营研究知识传播平台</span></p>
+<p class="practice-description"><span lang="ja">「知齢研学社」を創立・運営し、高齢者の認知健康、認知障害予防、非薬物的介入、地域支援、認知症にやさしい地域づくりに関する研究と実践を一般向けに紹介している。中国、日本、その他の国・地域の学術研究と地域実践を取り上げ、研究知識の社会発信を行う。</span>
+<span lang="en">Founded and operates 知齢研学社, a WeChat public account sharing research and practice on cognitive health in aging, prevention of cognitive impairment, non-pharmacological support, community services, and dementia-friendly communities. The platform introduces academic studies and community practices from China, Japan, and other countries as public scholarship and knowledge dissemination.</span>
+<span lang="zh">创立并运营“知龄研学社”微信公众号，面向公众介绍老年认知健康、认知障碍预防、非药物干预、社区支持以及认知症友好型社区等研究与实践，分享中国、日本及其他国家和地区的学术研究与社区实践，开展研究知识的社会传播。</span></p></article>
+</section></main><footer>Shengyuan Xu · Tohoku University<a href="#top">
+<span lang="ja">ページ上部へ ↑</span>
+<span lang="en">Back to top ↑</span>
+<span lang="zh">返回顶部 ↑</span></a></footer>
+<script>
+const supported=['ja','en','zh'];
+const requestLang=new URLSearchParams(location.search).get('lang');
+const fileLang=location.pathname.split('/').pop().split('.')[0];
+const preferred=[requestLang,fileLang,navigator.language.slice(0,2),'ja'].find(k=>supported.includes(k));
+document.documentElement.lang=preferred;
+document.querySelectorAll('[data-lang]').forEach(a=>{
+ if(a.lang===preferred)a.setAttribute('aria-current','page');
+ a.addEventListener('click',()=>{a.hash=location.hash});
+});
+const more=document.querySelector('details');let prior;
+window.onbeforeprint=()=>{prior=more.open;more.open=true};
+window.onafterprint=()=>more.open=prior;
+</script><script src="section-layout.js"></script><script>
+try {
+  renderAcademicSection(document, location);
+} catch (error) {
+  if (document.documentElement.classList.contains('section-pending')) {
+    document.querySelector('main > aside')?.remove();
+  }
+  console.error(error);
+} finally {
+  document.documentElement.classList.remove('section-pending');
+}
+</script></body></html>
+
+
+
+
+
