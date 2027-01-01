@@ -48,9 +48,10 @@ function previewDestination(href) {
  const [,page,query='',hash='']=parts;
  const params=new URLSearchParams(query);
  if (page==='pages.html'||page==='homepage-sections-preview.html') {
-  return {section:params.get('section'),language:params.get('lang')};
+  return {section:params.get('section')||'profile',language:params.get('lang')};
  }
  if(page==='ja.html'&&hash==='#research')return {section:'research',language:params.get('lang')||'ja'};
+ if(page==='ja.html')return {section:'profile',language:params.get('lang')||'ja'};
  const homeLanguages={'index.html':'ja','en.html':'en','zh.html':'zh'};
  return Object.hasOwn(homeLanguages,page)?{section:'home',language:homeLanguages[page]}:null;
 }
